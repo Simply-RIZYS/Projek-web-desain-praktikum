@@ -1,129 +1,189 @@
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
-    <base href="<?= base_url() ?>" />
-    <link rel="icon" href="data:," />
-    <title>Booking Online — ALS Brother</title>
-    <link rel="stylesheet" href="assets/css/style.css?v=11" />
-  </head>
+<?php
+/** @var int $langkah */
+/** @var list<array<string, mixed>> $pencukurOnline */
+/** @var list<array<string, mixed>> $layanan */
+/** @var list<string> $kategori */
+/** @var array<string, mixed>|null $barber */
+/** @var int $barberId */
+/** @var string $tanggal */
+/** @var list<array{jam: string, tampil: string, penuh: bool, lewat: bool}> $slots */
+/** @var string $pesanSlot */
+/** @var list<string> $terpilih */
+/** @var string $jamTerpilih */
+/** @var string|null $galat */
 
-  <body data-halaman="booking">
-    <header class="topbar" id="topbar">
-      <div class="wrap topbar-in">
-        <a class="brand" href="home">
-          <img class="header-logo" src="assets/Foto/logo.png" alt="Logo ALS Brother" />
-          <div class="logo">ALS BROTHER</div>
-        </a>
-        <nav class="nav" id="mainNav">
-          <div class="menu-publik">
-            <button onclick="showPage('home')">Home</button>
-            <button onclick="showPage('about')">Tentang Kami</button>
-            <button onclick="showPage('services')">Layanan</button>
-            <button onclick="showPage('schedule')">Jadwal</button>
-            <button onclick="showPage('gallery')">Gallery</button>
-          </div>
-          <div class="menu-akun menu-tamu">
-            <button class="btn-nav-login" onclick="showPage('login')">Login</button>
-            <button class="btn-nav-register" onclick="showPage('register')">Daftar</button>
-          </div>
-          <div class="menu-akun menu-pelanggan">
-            <button class="btn-nav-register" onclick="goBooking()">Booking</button>
-            <button onclick="openDashboard()">Dashboard</button>
-            <span class="userchip"><span class="avatar nav-awal"></span><span class="nav-nama"></span></span>
-            <button onclick="doLogout()">Logout</button>
-          </div>
-          <div class="menu-akun menu-staf">
-            <button onclick="openDashboard()">Dashboard</button>
-            <span class="userchip"><span class="avatar nav-awal"></span><span class="nav-nama"></span></span>
-            <button onclick="doLogout()">Logout</button>
-          </div>
-        </nav>
-      </div>
-      <div class="pole"></div>
-    </header>
+$galat    = $galat ?? null;
+$terpilih = $terpilih ?? [];
 
-    <main>
-      <section class="page" id="page-booking">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Booking Online</h2>
-            <span class="tag green">Konfirmasi Otomatis</span>
-          </div>
-          <div class="notice blue" style="margin-bottom: 16px">
-            ℹ️ Jam booking adalah <b>estimasi waktu mulai</b>. Jika pencukur sedang melayani pelanggan walk-in, Anda
-            mungkin menunggu sebentar. Pembayaran dilakukan <b>di tempat</b>.
-          </div>
-          <div class="grid g2">
-            <div class="card">
+$dipilih = [];
+foreach ($layanan as $item) {
+    if (in_array((string) $item['id'], $terpilih, true)) {
+        $dipilih[] = $item;
+    }
+}
+?>
+<section class="page" id="page-booking">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Booking Online</h2>
+      <span class="tag green">Konfirmasi Otomatis</span>
+    </div>
+    <div class="notice blue" style="margin-bottom: 16px">
+      ℹ️ Jam booking adalah <b>estimasi waktu mulai</b>. Jika pencukur sedang melayani pelanggan walk-in, Anda
+      mungkin menunggu sebentar. Pembayaran dilakukan <b>di tempat</b>.
+    </div>
+
+    <?php if ($galat) : ?>
+      <div class="notice red" role="alert" style="margin-bottom:16px;font-weight:600"><?= esc($galat) ?></div>
+    <?php endif; ?>
+
+    <?php if ($pencukurOnline === []) : ?>
+      <div class="empty">Belum ada pencukur yang online saat ini.</div>
+    <?php else : ?>
+      <div class="grid g2">
+        <div class="card">
+          <form method="get" action="<?= site_url('booking') ?>">
+            <div class="field">
+              <label for="bookBarber">1. Pilih Pencukur</label>
+              <select id="bookBarber" name="barber" required>
+                <option value="">— Pilih pencukur online —</option>
+                <?php foreach ($pencukurOnline as $p) : ?>
+                  <option value="<?= (int) $p['id'] ?>" <?= (int) $p['id'] === $barberId ? 'selected' : '' ?>>
+                    <?= esc($p['name']) ?> — Online
+                  </option>
+                <?php endforeach; ?>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bookDate">2. Pilih Tanggal</label>
+              <input id="bookDate" name="tanggal" type="date" min="<?= date('Y-m-d') ?>" value="<?= esc($tanggal) ?>" required>
+            </div>
+            <button class="btn" type="submit" style="width:100%;justify-content:center">Tampilkan Jadwal</button>
+          </form>
+
+          <?php if ($pesanSlot !== '') : ?>
+            <div class="notice red" style="margin-top:14px"><?= esc($pesanSlot) ?></div>
+          <?php endif; ?>
+
+          <?php if ($langkah === 2 && $barber !== null) : ?>
+            <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+            <form method="post" action="<?= site_url('booking/simpan') ?>">
+              <input type="hidden" name="barber" value="<?= (int) $barber['id'] ?>">
+              <input type="hidden" name="tanggal" value="<?= esc($tanggal) ?>">
+
               <div class="field">
-                <label>1. Pilih Pencukur</label>
-                <div class="grid g2" id="bookBarberPick"></div>
+                <label>3. Pilih Layanan (maksimal 3)</label>
+                <div id="bookService" class="svc-list">
+                  <?php foreach ($kategori as $cat) : ?>
+                    <?php
+                    $items = array_values(array_filter(
+                        $layanan,
+                        static fn (array $s): bool => !empty($s['active']) && ($s['category'] ?? '') === $cat
+                    ));
+                    if ($items === []) {
+                        continue;
+                    }
+                    ?>
+                    <div class="svc-group">
+                      <div class="svc-cat"><?= esc($cat) ?></div>
+                      <?php foreach ($items as $s) : ?>
+                        <?php $dicentang = in_array((string) $s['id'], $terpilih, true); ?>
+                        <label class="svc-item <?= $dicentang ? 'sel' : '' ?>" title="<?= esc($s['desc']) ?>">
+                          <input type="checkbox" name="layanan[]" value="<?= esc($s['id']) ?>" <?= $dicentang ? 'checked' : '' ?>>
+                          <span class="svc-name"><?= esc($s['name']) ?></span>
+                          <span class="svc-price"><?= esc(harga_layanan($s)) ?></span>
+                        </label>
+                      <?php endforeach; ?>
+                    </div>
+                  <?php endforeach; ?>
+                </div>
+                <div class="svc-info">
+                  Pilih maksimal 3 layanan. Paket tidak bisa digabung dengan Cukur &amp; Perawatan. Hanya satu
+                  pewarnaan (Basic Color, Highlight, atau Warna Full). Smoothing tidak bisa digabung dengan Cukur
+                  Saja / Perming. Keramas + Styling tidak bisa digabung dengan Keramas.
+                </div>
               </div>
-              <div class="field">
-                <label>2. Pilih Layanan (maksimal 3)</label>
-                <div id="bookService" class="svc-list"></div>
-                <div class="svc-info" id="svcInfo"></div>
-              </div>
-              <div class="field">
-                <label>3. Pilih Tanggal</label><input id="bookDate" type="date" onchange="renderSlots()" />
-              </div>
+
               <div class="field">
                 <label>4. Pilih Jam (slot kosong saja yang aktif)</label>
                 <div class="slots" id="slotBox">
-                  <span class="muted small">Pilih pencukur &amp; tanggal dulu.</span>
+                  <?php if ($slots === []) : ?>
+                    <span class="muted small">Tidak ada slot.</span>
+                  <?php else : ?>
+                    <?php foreach ($slots as $slot) : ?>
+                      <?php
+                      $nonaktif = $slot['penuh'] || $slot['lewat'];
+                      $cek      = $slot['jam'] === $jamTerpilih;
+                      ?>
+                      <label class="slot <?= $cek ? 'sel' : '' ?> <?= $nonaktif ? 'disabled' : '' ?>">
+                        <input type="radio" name="jam" value="<?= esc($slot['jam']) ?>" <?= $cek ? 'checked' : '' ?> <?= $nonaktif ? 'disabled' : '' ?>>
+                        <?= esc($slot['tampil']) ?><?= $slot['penuh'] ? ' • Penuh' : ($slot['lewat'] ? ' • Lewat' : '') ?>
+                      </label>
+                    <?php endforeach; ?>
+                  <?php endif; ?>
                 </div>
               </div>
-            </div>
-            <div class="card">
-              <h3>Ringkasan Booking</h3>
-              <div id="bookSummary" class="muted">Belum lengkap — pilih pencukur, layanan, tanggal, dan jam.</div>
-              <button
-                class="btn"
-                id="btnConfirmBooking"
-                style="width: 100%; justify-content: center; margin-top: 16px"
-                onclick="confirmBooking()"
-                disabled
-              >
+
+              <button class="btn" type="submit" style="width: 100%; justify-content: center; margin-top: 8px">
                 Konfirmasi Booking
               </button>
               <p class="small muted">
                 Saat tombol ditekan, sistem memvalidasi ulang ketersediaan slot. Jika masih kosong, booking langsung
                 tersimpan dengan status <b>Diterima</b>.
               </p>
+            </form>
+          <?php endif; ?>
+        </div>
 
-              <div class="booking-rules">
-                <h4>Aturan Booking</h4>
-                <ol>
-                  <li>Booking hanya dapat dilakukan setelah <b>login</b> sebagai pelanggan.</li>
-                  <li>Satu slot jam hanya untuk <b>satu pelanggan</b> pada pencukur yang sama.</li>
-                  <li>Slot yang bertanda <b>Penuh</b> atau <b>Lewat</b> tidak dapat dipilih.</li>
-                  <li>Datang maksimal <b>10 menit</b> sebelum jadwal agar tidak tertinggal antrean.</li>
-                  <li>Pembatalan mandiri paling lambat <b>20 menit</b> sebelum jam booking.</li>
-                  <li>Jam booking adalah <b>estimasi waktu mulai</b>, karena pencukur juga melayani walk-in.</li>
-                  <li>Pembayaran dilakukan <b>di tempat</b> setelah layanan selesai.</li>
-                </ol>
-              </div>
-            </div>
+        <div class="card">
+          <h3>Ringkasan Booking</h3>
+
+          <?php if ($langkah === 2 && $barber !== null) : ?>
+            <table>
+              <tr><td class="muted">Pencukur</td><td><b><?= esc($barber['name']) ?></b></td></tr>
+              <tr>
+                <td class="muted">Layanan</td>
+                <td>
+                  <?php if ($dipilih === []) : ?>
+                    <span class="muted small">Belum ada layanan dipilih.</span>
+                  <?php else : ?>
+                    <b>
+                      <?php foreach ($dipilih as $i => $s) : ?>
+                        <?= $i > 0 ? '<br>' : '' ?><?= esc($s['name']) ?> — <?= esc(harga_layanan($s)) ?>
+                      <?php endforeach; ?>
+                    </b>
+                  <?php endif; ?>
+                </td>
+              </tr>
+              <tr><td class="muted">Tanggal</td><td><b><?= esc(tanggal_indo($tanggal)) ?></b></td></tr>
+              <tr>
+                <td class="muted">Waktu</td>
+                <td><b><?= $jamTerpilih !== '' ? esc(jam_tampil($jamTerpilih)) . ' (30 menit)' : '<span class="muted small">Belum dipilih</span>' ?></b></td>
+              </tr>
+              <tr>
+                <td class="muted">Total</td>
+                <td><b><?= esc(total_layanan($dipilih)) ?></b> (Bayar di tempat)</td>
+              </tr>
+              <tr><td class="muted">Status</td><td><?= tag_status('Diterima') ?> (Otomatis)</td></tr>
+            </table>
+          <?php else : ?>
+            <p class="muted">Belum lengkap — pilih pencukur dan tanggal, lalu tekan <b>Tampilkan Jadwal</b>.</p>
+          <?php endif; ?>
+
+          <div class="booking-rules">
+            <h4>Aturan Booking</h4>
+            <ol>
+              <li>Booking hanya dapat dilakukan setelah <b>login</b> sebagai pelanggan.</li>
+              <li>Satu slot jam hanya untuk <b>satu pelanggan</b> pada pencukur yang sama.</li>
+              <li>Slot yang bertanda <b>Penuh</b> atau <b>Lewat</b> tidak dapat dipilih.</li>
+              <li>Datang maksimal <b>10 menit</b> sebelum jadwal agar tidak tertinggal antrean.</li>
+              <li>Pembatalan mandiri paling lambat <b>20 menit</b> sebelum jam booking.</li>
+              <li>Jam booking adalah <b>estimasi waktu mulai</b>, karena pencukur juga melayani walk-in.</li>
+              <li>Pembayaran dilakukan <b>di tempat</b> setelah layanan selesai.</li>
+            </ol>
           </div>
         </div>
-      </section>
-    </main>
-
-    <footer id="appFooter"></footer>
-
-    <div class="modal" id="modal">
-      <div class="modal-box" id="modalBox"></div>
-    </div>
-    <div class="toast" id="toast"></div>
-
-    <script src="assets/js/01-inti.js?v=11"></script>
-    <script src="assets/js/02-publik.js?v=11"></script>
-    <script src="assets/js/03-akun.js?v=11"></script>
-    <script src="assets/js/04-booking.js?v=11"></script>
-    <script src="assets/js/05-dasbor.js?v=11"></script>
-    <script src="assets/js/06-admin.js?v=11"></script>
-  </body>
-</html>
+      </div>
+    <?php endif; ?>
+  </div>
+</section>

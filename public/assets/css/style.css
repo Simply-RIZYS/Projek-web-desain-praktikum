@@ -170,7 +170,8 @@ h3 {
   margin-left: auto;
 }
 
-.nav button {
+.nav button,
+.nav a {
   padding: 7px 10px;
   border: 0;
   border-radius: 999px;
@@ -178,12 +179,19 @@ h3 {
   color: #ddd;
   font-size: 13px;
   font-weight: 600;
+  text-decoration: none;
 }
 
 .nav button:hover,
-.nav button.active {
+.nav button.active,
+.nav a:hover,
+.nav a.active {
   background: #fff;
   color: var(--dark);
+}
+
+.nav form {
+  display: contents;
 }
 
 .brand {
@@ -496,6 +504,57 @@ label {
   margin-bottom: 12px;
 }
 
+.password-input {
+  display: flex;
+  gap: 8px;
+}
+
+.password-input input {
+  min-width: 0;
+  flex: 1;
+}
+
+.password-toggle {
+  display: inline-flex;
+  width: 42px;
+  min-width: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: var(--ink);
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.password-icon-hide,
+.password-toggle[aria-pressed="true"] .password-icon-show {
+  display: none;
+}
+
+.password-toggle[aria-pressed="true"] .password-icon-hide {
+  display: block;
+}
+
 .svc-list {
   display: grid;
   gap: 10px;
@@ -624,6 +683,23 @@ label {
   color: #1e3a6e;
 }
 
+.notice.green {
+  border-color: #b7e4c7;
+  background: #e6f7ed;
+  color: #145c39;
+}
+
+.notice.red {
+  border-color: #f8b4b4;
+  background: #fde3e0;
+  color: #8b241a;
+}
+
+.inline-form {
+  display: inline;
+  margin: 0;
+}
+
 .tabs {
   display: flex;
   flex-wrap: wrap;
@@ -631,7 +707,8 @@ label {
   margin: 14px 0;
 }
 
-.tabs button {
+.tabs button,
+.tabs a {
   padding: 8px 12px;
   border: 1.5px solid var(--line);
   border-radius: 999px;
@@ -639,9 +716,11 @@ label {
   color: var(--ink);
   font-size: 13px;
   font-weight: 700;
+  text-decoration: none;
 }
 
-.tabs button.active {
+.tabs button.active,
+.tabs a.active {
   border-color: var(--dark);
   background: var(--dark);
   color: #fff;
@@ -676,6 +755,27 @@ label {
 }
 
 .slot:disabled {
+  opacity: 0.35;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.slots .slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.slot input {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--gold);
+}
+
+.slot.disabled {
   opacity: 0.35;
   text-decoration: line-through;
   cursor: not-allowed;

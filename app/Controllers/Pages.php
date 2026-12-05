@@ -2,52 +2,62 @@
 
 namespace App\Controllers;
 
+/**
+ * Halaman publik yang bisa diakses tanpa login.
+ */
+
 class Pages extends BaseController
 {
-    protected $helpers = ['url'];
-
-    public function home()
+    public function home(): string
     {
-        return view('pages/home');
+        $data = [
+            'halaman'  => 'home',
+            'pencukur' => $this->store->baca('pencukur'),
+            'layanan'  => $this->store->baca('layanan'),
+            'foto'     => $this->store->baca('foto'),
+            'hariIni'  => hari_indo()[(int) date('w')],
+        ];
+
+        return $this->tampilkan('home', $data, 'ALS Brother — Barbershop & Online Booking Kadugede');
     }
 
-    public function about()
+    public function about(): string
     {
-        return view('pages/about');
+        return $this->tampilkan(
+            'about',
+            ['halaman' => 'about', 'pencukur' => $this->store->baca('pencukur')],
+            'Tentang Kami — ALS Brother'
+        );
     }
 
-    public function services()
+    public function services(): string
     {
-        return view('pages/services');
+        $data = [
+            'halaman'  => 'services',
+            'kategori' => $this->store->baca('kategori-layanan'),
+            'layanan'  => $this->store->baca('layanan'),
+        ];
+
+        return $this->tampilkan('services', $data, 'Layanan & Harga — ALS Brother');
     }
 
-    public function gallery()
+    public function gallery(): string
     {
-        return view('pages/gallery');
+        $data = [
+            'halaman' => 'gallery',
+            'foto'    => $this->store->baca('foto'),
+        ];
+
+        return $this->tampilkan('gallery', $data, 'Gallery — ALS Brother');
     }
 
-    public function schedule()
+    public function schedule(): string
     {
-        return view('pages/schedule');
-    }
+        $data = [
+            'halaman'  => 'schedule',
+            'pencukur' => $this->store->baca('pencukur'),
+        ];
 
-    public function login()
-    {
-        return view('pages/login');
-    }
-
-    public function register()
-    {
-        return view('pages/register');
-    }
-
-    public function dashboard()
-    {
-        return view('pages/dashboard');
-    }
-
-    public function booking()
-    {
-        return view('pages/booking');
+        return $this->tampilkan('schedule', $data, 'Jadwal Operasional — ALS Brother');
     }
 }

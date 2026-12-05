@@ -1,122 +1,48 @@
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
-    <base href="<?= base_url() ?>" />
-    <link rel="icon" href="data:," />
-    <title>Login — ALS Brother</title>
-    <link rel="stylesheet" href="assets/css/style.css?v=11" />
-  </head>
+<?php
+/** @var string $email */
+/** @var string|null $galat */
+$galat = $galat ?? null;
+?>
+<section class="page" id="page-login">
+  <div class="wrap">
+    <div class="card form-card">
+      <h2 class="bebas" style="font-size: 34px">Login</h2>
+      <p class="muted small">Silahkan Login Ke Akun anda</p>
 
-  <body data-halaman="login">
-    <header class="topbar" id="topbar">
-      <div class="wrap topbar-in">
-        <a class="brand" href="home">
-          <img class="header-logo" src="assets/Foto/logo.png" alt="Logo ALS Brother" />
-          <div class="logo">ALS BROTHER</div>
-        </a>
-        <nav class="nav" id="mainNav">
-          <div class="menu-publik">
-            <button onclick="showPage('home')">Home</button>
-            <button onclick="showPage('about')">Tentang Kami</button>
-            <button onclick="showPage('services')">Layanan</button>
-            <button onclick="showPage('schedule')">Jadwal</button>
-            <button onclick="showPage('gallery')">Gallery</button>
-          </div>
-          <div class="menu-akun menu-tamu">
-            <button class="btn-nav-login" onclick="showPage('login')">Login</button>
-            <button class="btn-nav-register" onclick="showPage('register')">Daftar</button>
-          </div>
-          <div class="menu-akun menu-pelanggan">
-            <button class="btn-nav-register" onclick="goBooking()">Booking</button>
-            <button onclick="openDashboard()">Dashboard</button>
-            <span class="userchip"><span class="avatar nav-awal"></span><span class="nav-nama"></span></span>
-            <button onclick="doLogout()">Logout</button>
-          </div>
-          <div class="menu-akun menu-staf">
-            <button onclick="openDashboard()">Dashboard</button>
-            <span class="userchip"><span class="avatar nav-awal"></span><span class="nav-nama"></span></span>
-            <button onclick="doLogout()">Logout</button>
-          </div>
-        </nav>
-      </div>
-      <div class="pole"></div>
-    </header>
+      <?php if ($galat) : ?>
+        <div class="notice red" role="alert" data-auth-alert style="margin:10px 0;font-weight:600"><?= esc($galat) ?></div>
+      <?php endif; ?>
 
-    <main>
-      <section class="page" id="page-login">
-        <div class="wrap">
-          <div class="card form-card">
-            <h2 class="bebas" style="font-size: 34px">Login</h2>
-            <p class="muted small">Silahkan Login Ke Akun anda</p>
-            <div
-              id="loginError"
-              style="
-                display: none;
-                color: var(--red);
-                background: #fde3e0;
-                border: 1px solid #f8b4b4;
-                padding: 8px 12px;
-                border-radius: 8px;
-                font-size: 13px;
-                font-weight: 600;
-                margin: 10px 0;
-              "
-            ></div>
-            <div class="field">
-              <label>Email</label><input id="loginEmail" type="email" placeholder="nama@email.com" />
-            </div>
-            <div class="field">
-              <label>Password</label>
-              <div class="pass">
-                <input id="loginPass" type="password" placeholder="••••••••" />
-                <button
-                  type="button"
-                  class="pass-toggle"
-                  onclick="togglePass('loginPass', this)"
-                  aria-label="Tampilkan password"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="18"
-                    height="18"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
-                    <circle cx="12" cy="12" r="3"></circle>
-                    <line class="coretan" x1="3" y1="3" x2="21" y2="21"></line>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <button class="btn" style="width: 100%; justify-content: center" onclick="doLogin()">Login</button>
-            <p class="small muted" style="text-align: center">
-              Belum punya akun? <a href="register"><b>Daftar di sini</b></a>
-            </p>
+      <form method="post" action="<?= site_url('login') ?>">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" name="email" type="email" placeholder="nama@email.com" value="<?= esc($email ?? '') ?>" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <div class="password-input">
+            <input id="loginPass" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+            <button class="password-toggle" type="button" data-password-toggle aria-controls="loginPass" aria-label="Tampilkan password" title="Tampilkan password" aria-pressed="false">
+              <svg class="password-icon-show" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg class="password-icon-hide" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m3 3 18 18"></path>
+                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path>
+                <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a14.8 14.8 0 0 1-3.1 3.8"></path>
+                <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 3-.4"></path>
+              </svg>
+            </button>
           </div>
         </div>
-      </section>
-    </main>
+        <button class="btn" type="submit" style="width: 100%; justify-content: center">Login</button>
+      </form>
 
-    <footer id="appFooter"></footer>
-
-    <div class="modal" id="modal">
-      <div class="modal-box" id="modalBox"></div>
+      <p class="small muted" style="text-align: center">
+        Belum punya akun? <a href="<?= site_url('register') ?>"><b>Daftar di sini</b></a>
+      </p>
     </div>
-    <div class="toast" id="toast"></div>
-
-    <script src="assets/js/01-inti.js?v=11"></script>
-    <script src="assets/js/02-publik.js?v=11"></script>
-    <script src="assets/js/03-akun.js?v=11"></script>
-    <script src="assets/js/04-booking.js?v=11"></script>
-    <script src="assets/js/05-dasbor.js?v=11"></script>
-    <script src="assets/js/06-admin.js?v=11"></script>
-  </body>
-</html>
+  </div>
+</section>
+<script src="<?= base_url('assets/js/password-toggle.js') ?>" defer></script>

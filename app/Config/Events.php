@@ -48,7 +48,8 @@ Events::on('pre_system', static function (): void {
         Events::on('DBQuery', 'CodeIgniter\Debug\Toolbar\Collectors\Database::collect');
         service('toolbar')->respond();
         // Hot Reload route - for framework use on the hot reloader.
-        if (ENVIRONMENT === 'development') {
+        // Disabled on PHP's single-threaded built-in server (php spark serve) because the SSE loop blocks all requests.
+        if (ENVIRONMENT === 'development' && PHP_SAPI !== 'cli-server') {
             service('routes')->get('__hot-reload', static function (): void {
                 (new HotReloader())->run();
             });
