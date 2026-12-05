@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Ari",
+    "userId": 2,
+    "online": true,
+    "color": "#8a5a12",
+    "emoji": "💈",
+    "desc": "Pemilik ALS Brother. Melayani model klasik dan modern.",
+    "schedule": {
+      "Senin": null,
+      "Selasa": [
+        10,
+        17
+      ],
+      "Rabu": [
+        10,
+        17
+      ],
+      "Kamis": [
+        10,
+        17
+      ],
+      "Jumat": [
+        10,
+        17
+      ],
+      "Sabtu": [
+        10,
+        17
+      ],
+      "Minggu": [
+        10,
+        17
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "name": "Nawawi",
+    "userId": 3,
+    "online": true,
+    "color": "#274b73",
+    "emoji": "✂️",
+    "desc": "Pencukur profesional dengan jam layanan panjang hingga malam hari.",
+    "schedule": {
+      "Senin": [
+        10,
+        22
+      ],
+      "Selasa": null,
+      "Rabu": [
+        10,
+        22
+      ],
+      "Kamis": [
+        10,
+        22
+      ],
+      "Jumat": [
+        10,
+        22
+      ],
+      "Sabtu": [
+        10,
+        22
+      ],
+      "Minggu": [
+        10,
+        22
+      ]
+    }
+  }
+]

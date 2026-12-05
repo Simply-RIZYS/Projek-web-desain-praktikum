@@ -1,0 +1,16 @@
+[
+  {
+    "id": 103,
+    "userId": 1,
+    "text": "Booking ALS-1001 selesai: Smoothing, Sabtu 5 Sep 2026 jam 10.00.",
+    "time": "2026-09-05T10:40:00",
+    "read": true
+  },
+  {
+    "id": 104,
+    "userId": 4,
+    "text": "Booking ALS-1002 selesai. Terima kasih telah datang!",
+    "time": "2026-12-01T14:40:00",
+    "read": true
+  }
+]

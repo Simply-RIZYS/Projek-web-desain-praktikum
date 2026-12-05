@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "name": "Andri",
+    "phone": "081234567890",
+    "email": "andri@gmail.com",
+    "pass": "andri123",
+    "role": "customer"
+  },
+  {
+    "id": 2,
+    "name": "Ari",
+    "phone": "081200000001",
+    "email": "ari@alsbrother.com",
+    "pass": "ari123",
+    "role": "admin"
+  },
+  {
+    "id": 3,
+    "name": "Nawawi",
+    "phone": "081200000002",
+    "email": "nawawi@alsbrother.com",
+    "pass": "nawawi123",
+    "role": "barber"
+  },
+  {
+    "id": 4,
+    "name": "Indra",
+    "phone": "081234567891",
+    "email": "indra@gmail.com",
+    "pass": "indra123",
+    "role": "customer"
+  }
+]

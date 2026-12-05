@@ -1,0 +1,119 @@
+[
+  {
+    "id": "L01",
+    "name": "Cukur Saja",
+    "desc": "Potong rambut rapi sesuai request.",
+    "price": 25000,
+    "priceLabel": "25K",
+    "category": "Cukur & Perawatan",
+    "active": true
+  },
+  {
+    "id": "L03",
+    "name": "Cukur Kumis / Jenggot",
+    "desc": "Cukur rapi kumis dan jenggot.",
+    "price": 5000,
+    "priceLabel": "5-10K",
+    "category": "Cukur & Perawatan",
+    "active": true
+  },
+  {
+    "id": "L04",
+    "name": "Basic Color Hitam",
+    "desc": "Pewarnaan hitam pekat natural.",
+    "price": 50000,
+    "priceLabel": "50K",
+    "category": "Warna & Styling Rambut",
+    "active": true
+  },
+  {
+    "id": "L05",
+    "name": "Perming / Keriting",
+    "desc": "Perming modern, sudah termasuk cukur.",
+    "price": 250000,
+    "priceLabel": "Mulai 250K",
+    "category": "Warna & Styling Rambut",
+    "active": true
+  },
+  {
+    "id": "L08",
+    "name": "Smoothing",
+    "desc": "Pelurusan rambut agar tampak halus dan natural, sudah termasuk cukur.",
+    "price": 250000,
+    "priceLabel": "Mulai 250K",
+    "category": "Warna & Styling Rambut",
+    "active": true
+  },
+  {
+    "id": "L10",
+    "name": "Highlight Warna Bebas",
+    "desc": "Highlight rambut dengan pilihan warna bebas.",
+    "price": 250000,
+    "priceLabel": "Mulai 250K",
+    "category": "Warna & Styling Rambut",
+    "active": true
+  },
+  {
+    "id": "L11",
+    "name": "Warna Full Sekepala",
+    "desc": "Pewarnaan penuh satu kepala dengan warna pilihan.",
+    "price": 300000,
+    "priceLabel": "Mulai 300K",
+    "category": "Warna & Styling Rambut",
+    "active": true
+  },
+  {
+    "id": "L06",
+    "name": "Paket Hemat",
+    "desc": "Cukur Rambut Premium + Keramas + Styling Produk + Gratis Cukur Kumis + Janggot + Gratis Coak Alis / Kepala.",
+    "price": 35000,
+    "priceLabel": "35K",
+    "category": "Paket",
+    "active": true
+  },
+  {
+    "id": "L12",
+    "name": "Paket Royal",
+    "desc": "Cukur Rambut Premium + Keramas + Hair Tonic + Pijat Kepala + Styling Produk + Gratis Coak Alis / Kepala.",
+    "price": 50000,
+    "priceLabel": "50K",
+    "category": "Paket",
+    "active": true
+  },
+  {
+    "id": "L07",
+    "name": "Paket Sultan",
+    "desc": "Cukur Rambut Premium + Keramas + Hair Tonic + Vit Rambut + Pijat Kepala + Styling Produk + Gratis Coak Alis / Kepala.",
+    "price": 70000,
+    "priceLabel": "70K",
+    "category": "Paket",
+    "active": true
+  },
+  {
+    "id": "L13",
+    "name": "Keramas",
+    "desc": "Cuci rambut dengan sampo dan pijatan ringan.",
+    "price": 10000,
+    "priceLabel": "10K",
+    "category": "Cukur & Perawatan",
+    "active": true
+  },
+  {
+    "id": "L14",
+    "name": "Keramas + Styling Produk",
+    "desc": "Keramas dilanjutkan penataan rambut dengan styling produk.",
+    "price": 20000,
+    "priceLabel": "20K",
+    "category": "Cukur & Perawatan",
+    "active": true
+  },
+  {
+    "id": "L15",
+    "name": "Pijat Kepala",
+    "desc": "Pijat kepala dan leher untuk relaksasi.",
+    "price": 10000,
+    "priceLabel": "10K",
+    "category": "Cukur & Perawatan",
+    "active": true
+  }
+]

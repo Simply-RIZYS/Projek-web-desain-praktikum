@@ -1,0 +1,3 @@
+RewriteEngine On
+RewriteBase /Projek_WebDesain_Baru/Projek_WebDesain_Baru/
+RewriteRule ^$ public/ [L,R=302]
