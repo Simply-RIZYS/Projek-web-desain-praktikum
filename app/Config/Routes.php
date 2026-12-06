@@ -24,6 +24,10 @@ $routes->get('dashboard', 'Dashboard::index');
 $routes->post('dashboard/profil', 'Dashboard::profil');
 $routes->post('dashboard/online', 'Dashboard::online');
 
+// Notifikasi
+$routes->get('notifikasi', 'Notifikasi::index');
+$routes->post('notifikasi/baca', 'Notifikasi::baca');
+
 // Booking
 $routes->get('booking', 'Booking::index');
 $routes->post('booking/simpan', 'Booking::simpan');
@@ -54,4 +58,5 @@ $routes->get('schedule.html', 'Pages::schedule');
 $routes->get('login.html', 'Auth::loginForm');
 $routes->get('register.html', 'Auth::registerForm');
 $routes->get('dashboard.html', 'Dashboard::index');
+$routes->get('notifikasi.html', 'Notifikasi::index');
 $routes->get('booking.html', 'Booking::index');

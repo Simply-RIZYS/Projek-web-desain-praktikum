@@ -263,6 +263,8 @@ class PengelolaanAdmin
                 array_splice($pengguna, $iUser, 1);
                 $this->penyimpanan->tulis('pengguna', $pengguna);
             }
+
+            (new PengelolaanNotifikasi($this->penyimpanan))->hapusMilik((int) $barber['userId']);
         }
 
         $nama = $barber['name'];

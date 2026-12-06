@@ -2,6 +2,8 @@
 
 namespace App\Controllers;
 
+use App\Libraries\PengelolaanNotifikasi;
+
 /**
  * Login, pendaftaran, dan logout — seluruhnya diproses di server.
  */
@@ -136,6 +138,8 @@ class Auth extends BaseController
 
         $this->store->tulis('pengguna', $daftar);
         $this->store->tulis('pengaturan', $pengaturan);
+
+        (new PengelolaanNotifikasi($this->store))->tambah($id, 'Akun berhasil dibuat. Selamat datang di ALS Brother!');
 
         $this->session->set('als_pengguna_id', $id);
         $pesan = 'Pendaftaran berhasil! Halo ' . $lama['name'] . '.';

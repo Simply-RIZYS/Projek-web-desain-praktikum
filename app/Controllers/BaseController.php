@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\PengelolaanNotifikasi;
 use App\Libraries\PenyimpananData;
 use CodeIgniter\Controller;
 use CodeIgniter\HTTP\CLIRequest;
@@ -85,10 +86,13 @@ abstract class BaseController extends Controller
      */
     protected function tampilkan(string $halaman, array $data = [], string $judul = 'ALS Brother'): string
     {
-        $data['pengguna'] = $this->pengguna;
-        $data['judul']    = $judul;
-        $data['halaman']  = $data['halaman'] ?? '';
-        $data['konten']   = view('pages/' . $halaman, $data);
+        $data['pengguna']    = $this->pengguna;
+        $data['judul']       = $judul;
+        $data['halaman']     = $data['halaman'] ?? '';
+        $data['jumlahNotif'] = $this->pengguna !== null
+            ? (new PengelolaanNotifikasi($this->store))->jumlahBelumDibaca((int) $this->pengguna['id'])
+            : 0;
+        $data['konten'] = view('pages/' . $halaman, $data);
 
         return view('layouts/utama', $data);
     }

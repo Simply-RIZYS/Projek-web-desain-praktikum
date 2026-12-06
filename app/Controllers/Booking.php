@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Libraries\AturanBooking;
+use App\Libraries\PengelolaanNotifikasi;
 
 /**
  * Alur booking pelanggan, detail, pembatalan, dan perubahan status.
@@ -176,6 +177,25 @@ class Booking extends BaseController
         $this->store->tulis('pemesanan', $data['pemesanan']);
         $this->store->tulis('pengaturan', $pengaturan);
 
+        $notifikasi = new PengelolaanNotifikasi($this->store);
+        $notifikasi->tambah(
+            (int) $this->pengguna['id'],
+            'Booking ' . $code . ' berhasil: ' . $barber['name'] . ', ' . tanggal_indo($tanggal) . ' jam ' . $jam . '.'
+        );
+        $notifikasi->tambahUntukPeran(
+            'admin',
+            'Booking baru: ' . $code . ' dari ' . $this->pengguna['name'] . ' untuk ' . $barber['name'] . '.'
+        );
+
+        $penerimaBarber = cari_pengguna($this->store->baca('pengguna'), (int) ($barber['userId'] ?? 0));
+
+        if ($penerimaBarber !== null && ($penerimaBarber['role'] ?? '') !== 'admin') {
+            $notifikasi->tambah(
+                (int) $penerimaBarber['id'],
+                'Booking baru untuk Anda: ' . $code . ', ' . tanggal_indo($tanggal) . ' jam ' . $jam . '.'
+            );
+        }
+
         $this->session->setFlashdata('pesan', 'Booking sukses! Kode: ' . $code);
 
         return redirect()->to(site_url('dashboard') . '?tab=booking-saya');
@@ -251,6 +271,8 @@ class Booking extends BaseController
         $pemesanan[$index] = $booking;
         $this->store->tulis('pemesanan', $pemesanan);
 
+        $this->kirimNotifikasiStatus($booking, $pencukur, 'Dibatalkan');
+
         $this->session->setFlashdata('pesan', 'Pemesanan ' . $booking['code'] . ' berhasil dibatalkan.');
 
         return redirect()->to(site_url('dashboard'));
@@ -306,6 +328,8 @@ class Booking extends BaseController
 
         $pemesanan[$index] = $booking;
         $this->store->tulis('pemesanan', $pemesanan);
+
+        $this->kirimNotifikasiStatus($booking, $pencukur, $target);
 
         $this->session->setFlashdata('pesan', 'Status ' . $booking['code'] . ' -> ' . label_status($target));
 
@@ -385,6 +409,8 @@ class Booking extends BaseController
         $pemesanan[$index] = $booking;
         $this->store->tulis('pemesanan', $pemesanan);
 
+        $this->kirimNotifikasiStatus($booking, $this->store->baca('pencukur'), $target, $alasan);
+
         $this->session->setFlashdata('pesan', 'Status ' . $booking['code'] . ' berhasil dikoreksi.');
 
         return redirect()->to(site_url('dashboard') . '?tab=semua-booking');
@@ -458,5 +484,37 @@ class Booking extends BaseController
         }
 
         return null;
+    }
+
+    /**
+     * Kirim notifikasi perubahan status ke pelanggan, admin, dan pencukur.
+     */
+    private function kirimNotifikasiStatus(array $booking, array $pencukur, string $status, string $alasan = ''): void
+    {
+        $notifikasi = new PengelolaanNotifikasi($this->store);
+        $label      = label_status($status);
+        $teks       = 'Booking ' . $booking['code'] . ': status berubah menjadi ' . $label;
+
+        if ($alasan !== '') {
+            $teks .= '. Alasan: ' . $alasan;
+        }
+
+        $notifikasi->tambah((int) $booking['customerId'], $teks);
+
+        $pelanggan = cari_pengguna($this->store->baca('pengguna'), (int) $booking['customerId']);
+        $nama      = $pelanggan['name'] ?? '-';
+
+        $notifikasi->tambahUntukPeran(
+            'admin',
+            'Booking ' . $booking['code'] . ' (' . $nama . ') -> ' . $label . ' oleh ' . $this->pengguna['name']
+        );
+
+        $barber   = cari_pencukur($pencukur, (int) $booking['barberId']);
+        $userId   = (int) ($barber['userId'] ?? 0);
+        $penerima = $userId > 0 ? cari_pengguna($this->store->baca('pengguna'), $userId) : null;
+
+        if ($penerima !== null && ($penerima['role'] ?? '') !== 'admin') {
+            $notifikasi->tambah($userId, 'Booking ' . $booking['code'] . ' untuk Anda -> ' . $label);
+        }
     }
 }

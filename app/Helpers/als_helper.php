@@ -32,6 +32,24 @@ if (!function_exists('tanggal_indo')) {
     }
 }
 
+if (!function_exists('waktu_indo')) {
+    function waktu_indo(?string $waktu): string
+    {
+        if (!$waktu) {
+            return '-';
+        }
+
+        $detik = strtotime($waktu);
+        if ($detik === false) {
+            return '-';
+        }
+
+        $bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+        return date('j', $detik) . ' ' . $bulan[(int) date('n', $detik) - 1] . ' ' . date('Y', $detik) . ', ' . date('H:i', $detik);
+    }
+}
+
 if (!function_exists('jam_rentang')) {
     function jam_rentang(array $jam): string
     {

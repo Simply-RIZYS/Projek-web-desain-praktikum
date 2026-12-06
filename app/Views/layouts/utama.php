@@ -51,6 +51,7 @@ $authAlert = session()->getFlashdata('auth_alert');
         <div class="menu-akun menu-pelanggan">
           <a class="btn-nav-register" href="<?= site_url('booking') ?>">Booking</a>
           <a class="<?= $halaman === 'dashboard' ? 'active' : '' ?>" href="<?= site_url('dashboard') ?>">Dashboard</a>
+          <?= view('pages/partials/lonceng', ['jumlahNotif' => $jumlahNotif ?? 0]) ?>
           <span class="userchip"><span class="avatar"><?= esc($awalNama) ?></span><span><?= esc($namaDepan) ?></span></span>
           <form method="post" action="<?= site_url('logout') ?>" data-confirm="Yakin ingin keluar dari akun ini?">
             <button type="submit">Logout</button>
@@ -59,6 +60,7 @@ $authAlert = session()->getFlashdata('auth_alert');
 
         <div class="menu-akun menu-staf">
           <a class="<?= $halaman === 'dashboard' ? 'active' : '' ?>" href="<?= site_url('dashboard') ?>">Dashboard</a>
+          <?= view('pages/partials/lonceng', ['jumlahNotif' => $jumlahNotif ?? 0]) ?>
           <span class="userchip"><span class="avatar"><?= esc($awalNama) ?></span><span><?= esc($namaDepan) ?></span></span>
           <form method="post" action="<?= site_url('logout') ?>" data-confirm="Yakin ingin keluar dari akun ini?">
             <button type="submit">Logout</button>
