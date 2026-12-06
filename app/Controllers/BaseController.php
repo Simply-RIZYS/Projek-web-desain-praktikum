@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\Libraries\DataStore;
+use App\Libraries\PenyimpananData;
 use CodeIgniter\Controller;
 use CodeIgniter\HTTP\CLIRequest;
 use CodeIgniter\HTTP\IncomingRequest;
@@ -10,18 +10,11 @@ use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
 use Psr\Log\LoggerInterface;
 
-/**
- * Fondasi seluruh controller ALS Brother.
- *
- * Semua logika yang sebelumnya berjalan di JavaScript sekarang diproses di
- * server: sesi login, pembacaan/penulisan data JSON, dan render halaman.
- */
 abstract class BaseController extends Controller
 {
-    /** Helper yang selalu tersedia di controller. */
     protected $helpers = ['url', 'als'];
 
-    protected DataStore $store;
+    protected PenyimpananData $store;
 
     /** @var \CodeIgniter\Session\Session */
     protected $session;
@@ -38,14 +31,13 @@ abstract class BaseController extends Controller
     {
         parent::initController($request, $response, $logger);
 
-        $this->store   = new DataStore();
+        $this->store   = new PenyimpananData();
         $this->session = session();
 
         $id = $this->session->get('als_pengguna_id');
         if ($id) {
             $this->pengguna = cari_pengguna($this->store->baca('pengguna'), $id);
 
-            // Akun dihapus / data diganti: bersihkan sesi lama.
             if ($this->pengguna === null) {
                 $this->session->remove('als_pengguna_id');
             }
@@ -57,11 +49,7 @@ abstract class BaseController extends Controller
         return $this->pengguna;
     }
 
-    /**
-     * Pastikan pengunjung sudah login.
-     *
-     * @return \CodeIgniter\HTTP\RedirectResponse|null
-     */
+    /** @return \CodeIgniter\HTTP\RedirectResponse|null */
     protected function perluMasuk()
     {
         if ($this->pengguna !== null) {
@@ -74,10 +62,7 @@ abstract class BaseController extends Controller
     }
 
     /**
-     * Pastikan pengguna memiliki salah satu peran yang diizinkan.
-     *
      * @param list<string> $peran
-     *
      * @return \CodeIgniter\HTTP\RedirectResponse|null
      */
     protected function perluPeran(array $peran)
@@ -96,8 +81,6 @@ abstract class BaseController extends Controller
     }
 
     /**
-     * Render halaman di dalam layout utama.
-     *
      * @param array<string, mixed> $data
      */
     protected function tampilkan(string $halaman, array $data = [], string $judul = 'ALS Brother'): string
@@ -111,10 +94,7 @@ abstract class BaseController extends Controller
     }
 
     /**
-     * Ambil satu baris data JSON berdasarkan kolom id.
-     *
      * @param array<int, array<string, mixed>> $daftar
-     *
      * @return array<string, mixed>|null
      */
     protected function cariBerdasarkanId(array $daftar, $id): ?array
