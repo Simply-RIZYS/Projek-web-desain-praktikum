@@ -1,21 +1,21 @@
 <?php
 
-use App\Libraries\BookingRules;
+use App\Libraries\AturanBooking;
 use CodeIgniter\Test\CIUnitTestCase;
 
 /**
  * @internal
  */
-final class BookingRulesTest extends CIUnitTestCase
+final class AturanBookingTest extends CIUnitTestCase
 {
-    private BookingRules $aturan;
+    private AturanBooking $aturan;
 
     protected function setUp(): void
     {
         parent::setUp();
         helper('als');
 
-        $this->aturan = new BookingRules();
+        $this->aturan = new AturanBooking();
     }
 
     public function testTanggalHarusValidDanTidakBolehDiMasaLalu(): void

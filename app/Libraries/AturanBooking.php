@@ -4,8 +4,11 @@ namespace App\Libraries;
 
 /**
  * Aturan bisnis untuk tanggal, slot waktu, dan pilihan layanan booking.
+ *
+ * Class ini tidak menyentuh session atau redirect. Tugasnya hanya
+ * memvalidasi dan menghitung, sehingga mudah diuji dan dijelaskan.
  */
-class BookingRules
+class AturanBooking
 {
     /** Status yang masih mengunci slot. */
     private const STATUS_AKTIF = ['Diterima', 'Hadir', 'Sedang Dilayani'];

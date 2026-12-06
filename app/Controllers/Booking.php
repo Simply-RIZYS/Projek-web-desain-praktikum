@@ -2,18 +2,18 @@
 
 namespace App\Controllers;
 
-use App\Libraries\BookingRules;
+use App\Libraries\AturanBooking;
 
 /**
  * Alur booking pelanggan, detail, pembatalan, dan perubahan status.
  */
 class Booking extends BaseController
 {
-    private BookingRules $aturanBooking;
+    private AturanBooking $aturanBooking;
 
     public function __construct()
     {
-        $this->aturanBooking = new BookingRules();
+        $this->aturanBooking = new AturanBooking();
     }
 
     public function index()
