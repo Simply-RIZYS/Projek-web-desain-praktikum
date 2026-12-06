@@ -5,7 +5,6 @@ namespace App\Controllers;
 /**
  * Halaman publik yang bisa diakses tanpa login.
  */
-
 class Pages extends BaseController
 {
     public function home(): string
