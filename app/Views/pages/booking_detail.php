@@ -5,8 +5,12 @@
 /** @var list<array<string, mixed>> $layananBooking */
 /** @var list<array<string, mixed>> $layananSemua */
 /** @var list<array<string, mixed>> $pencukurSemua */
+/** @var array<string, mixed>|null $modelDipilih */
 /** @var bool $bisaBatal */
 /** @var array<string, mixed> $pengguna */
+$modelDipilih  = $modelDipilih ?? null;
+$modelLain     = trim((string) ($booking['modelLain'] ?? ''));
+$catatanBarber = trim((string) ($booking['catatanBarber'] ?? ''));
 ?>
 <section class="page" id="page-booking-detail">
   <div class="wrap">
@@ -21,6 +25,30 @@
           <tr><td class="muted">Pelanggan</td><td><b><?= $pelanggan !== null ? esc($pelanggan['name']) : '-' ?></b> (<?= $pelanggan !== null ? esc($pelanggan['phone'] ?? '-') : '-' ?>)</td></tr>
           <tr><td class="muted">Pencukur</td><td><?= $barber !== null ? esc($barber['name']) : '-' ?></td></tr>
           <tr>
+            <td class="muted">Model Cukuran</td>
+            <td>
+              <?php if ($modelDipilih !== null) : ?>
+                <div class="detail-model-wrap">
+                  <div class="detail-model-photo">
+                    <img src="<?= esc(resolve_foto_url((string) ($modelDipilih['foto'] ?? '')), 'attr') ?>" alt="<?= esc((string) ($modelDipilih['nama'] ?? ''), 'attr') ?>">
+                  </div>
+                  <div>
+                    <span class="tag" style="width:fit-content;margin-bottom:4px"><?= esc((string) ($modelDipilih['kategori'] ?? '')) ?></span><br>
+                    <b><?= esc((string) ($modelDipilih['nama'] ?? '')) ?></b> <small class="muted">(<?= esc((string) ($modelDipilih['id'] ?? '')) ?>)</small>
+                    <?php if (!empty($modelDipilih['deskripsi'])) : ?>
+                      <p class="muted small" style="margin-top:4px"><?= esc((string) $modelDipilih['deskripsi']) ?></p>
+                    <?php endif; ?>
+                  </div>
+                </div>
+              <?php else : ?>
+                <span class="muted">Tidak memilih model Gallery</span>
+              <?php endif; ?>
+            </td>
+          </tr>
+          <?php if ($modelLain !== '') : ?>
+            <tr><td class="muted">Model Lain</td><td><b><?= esc($modelLain) ?></b></td></tr>
+          <?php endif; ?>
+          <tr>
             <td class="muted">Layanan</td>
             <td>
               <b>
@@ -34,6 +62,13 @@
           <tr><td class="muted">Waktu</td><td><?= esc(tanggal_indo($booking['date'])) ?>, <?= esc(jam_tampil($booking['time'])) ?></td></tr>
           <tr><td class="muted">Status</td><td><?= tag_status($booking['status']) ?></td></tr>
         </table>
+
+        <?php if ($catatanBarber !== '') : ?>
+          <div class="catatan-barber-box" style="margin-top:14px">
+            <strong>📝 Catatan Khusus untuk Barber</strong>
+            <p><?= nl2br(esc($catatanBarber)) ?></p>
+          </div>
+        <?php endif; ?>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
           <?php if ($bisaBatal) : ?>

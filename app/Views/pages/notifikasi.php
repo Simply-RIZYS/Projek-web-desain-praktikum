@@ -6,24 +6,21 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Notifikasi</h2>
-      <?php if ($belumDibaca > 0) : ?>
-        <form method="post" action="<?= site_url('notifikasi/baca') ?>">
-          <button class="btn sm" type="submit">Tandai semua dibaca</button>
-        </form>
-      <?php endif; ?>
+      <form method="post" action="<?= site_url('notifikasi/baca') ?>">
+        <button class="btn ghost sm" type="submit">Tandai semua dibaca</button>
+      </form>
     </div>
 
     <?php if ($daftar === []) : ?>
-      <div class="empty">Belum ada notifikasi.</div>
+      <div class="empty">Belum ada notifikasi baru.</div>
     <?php else : ?>
       <div class="notif-list">
         <?php foreach ($daftar as $n) : ?>
-          <div class="card notif-item<?= empty($n['read']) ? ' belum-dibaca' : '' ?>">
-            <div class="notif-head">
-              <b><?= empty($n['read']) ? '🔔 Notifikasi baru' : 'Notifikasi' ?></b>
-              <small class="muted"><?= esc(waktu_indo($n['time'] ?? '')) ?></small>
-            </div>
-            <p style="margin:6px 0 0"><?= esc($n['text'] ?? '') ?></p>
+          <?php $belum = empty($n['read']); ?>
+          <div class="card notif-item<?= $belum ? ' belum-dibaca' : '' ?>">
+            <b><?= $belum ? '🔔 Notifikasi' : 'Notifikasi' ?></b>
+            <p style="margin:6px 0 4px"><?= esc($n['text'] ?? '') ?></p>
+            <small class="muted"><?= esc(date('H.i.s', strtotime((string) ($n['time'] ?? 'now')))) ?></small>
           </div>
         <?php endforeach; ?>
       </div>

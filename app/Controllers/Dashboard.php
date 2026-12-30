@@ -2,9 +2,8 @@
 
 namespace App\Controllers;
 
-/**
- * Dashboard pelanggan, pencukur, dan pemilik — dirender penuh oleh server.
- */
+use App\Libraries\PengelolaanAdmin;
+
 class Dashboard extends BaseController
 {
     public function index()
@@ -25,8 +24,10 @@ class Dashboard extends BaseController
         $pemesanan = $this->store->baca('pemesanan');
         $pencukur  = $this->store->baca('pencukur');
         $pengguna  = $this->store->baca('pengguna');
-        $layanan   = $this->store->baca('layanan');
-        $kategori  = $this->store->baca('kategori-layanan');
+        $layanan    = $this->store->baca('layanan');
+        $kategori   = $this->store->baca('kategori-layanan');
+        $modelSemua = model_terurut($this->store->baca('model-cukuran'), false);
+        $fotoFolder = $peran === 'admin' ? (new PengelolaanAdmin($this->store))->daftarFotoFolder() : [];
 
         $pencukurSaya = null;
         $daftarSaya   = [];
@@ -71,6 +72,8 @@ class Dashboard extends BaseController
             'penggunaSemua'  => $pengguna,
             'pencukurSemua'  => $pencukur,
             'layananSemua'   => $layanan,
+            'modelSemua'     => $modelSemua,
+            'fotoFolder'     => $fotoFolder,
             'kategori'       => $kategori,
             'pencukurSaya'   => $pencukurSaya,
             'jumlahSelesai'  => count($selesai),
@@ -167,6 +170,7 @@ class Dashboard extends BaseController
                 'semua-booking' => '📋 Kelola Booking',
                 'pencukur'      => '💈 Kelola Pencukur',
                 'layanan'       => '🧾 Layanan & Tarif',
+                'gallery'       => '🖼️ Kelola Gallery',
                 'laporan'       => '📊 Laporan Pemesanan',
                 'profil'        => '👤 Profil Saya',
             ];

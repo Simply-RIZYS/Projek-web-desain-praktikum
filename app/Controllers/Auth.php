@@ -4,9 +4,6 @@ namespace App\Controllers;
 
 use App\Libraries\PengelolaanNotifikasi;
 
-/**
- * Login, pendaftaran, dan logout — seluruhnya diproses di server.
- */
 class Auth extends BaseController
 {
     public function loginForm()
@@ -14,6 +11,8 @@ class Auth extends BaseController
         if ($this->pengguna !== null) {
             return redirect()->to(site_url('dashboard'));
         }
+
+        $this->simpanRedirectBookingDariQuery();
 
         return $this->tampilkan(
             'login',
@@ -49,7 +48,6 @@ class Auth extends BaseController
             if ($tersimpan !== '' && password_verify($pass, $tersimpan)) {
                 $valid = true;
             } elseif ($tersimpan !== '' && hash_equals($tersimpan, $pass)) {
-                // Password lama masih berupa teks biasa: perbarui menjadi hash.
                 $valid = true;
 
                 foreach ($daftar as $i => $baris) {
@@ -80,6 +78,14 @@ class Auth extends BaseController
         $this->session->setFlashdata('pesan', $pesan);
         $this->session->setFlashdata('auth_alert', $pesan);
 
+        $tujuanBooking = (string) ($this->session->get('als_redirect_booking') ?? '');
+        if ($tujuanBooking !== '' && ($user['role'] ?? '') === 'customer') {
+            $this->session->remove('als_redirect_booking');
+
+            return redirect()->to($tujuanBooking);
+        }
+        $this->session->remove('als_redirect_booking');
+
         return redirect()->to(site_url('dashboard'));
     }
 
@@ -88,6 +94,8 @@ class Auth extends BaseController
         if ($this->pengguna !== null) {
             return redirect()->to(site_url('dashboard'));
         }
+
+        $this->simpanRedirectBookingDariQuery();
 
         return $this->tampilkan(
             'register',
@@ -146,7 +154,22 @@ class Auth extends BaseController
         $this->session->setFlashdata('pesan', $pesan);
         $this->session->setFlashdata('auth_alert', $pesan);
 
+        $tujuanBooking = (string) ($this->session->get('als_redirect_booking') ?? '');
+        if ($tujuanBooking !== '') {
+            $this->session->remove('als_redirect_booking');
+
+            return redirect()->to($tujuanBooking);
+        }
+
         return redirect()->to(site_url('dashboard'));
+    }
+
+    private function simpanRedirectBookingDariQuery(): void
+    {
+        $model = trim((string) ($this->request->getGet('model') ?? ''));
+        if ($model !== '') {
+            $this->session->set('als_redirect_booking', site_url('booking') . '?model=' . rawurlencode($model));
+        }
     }
 
     public function logout()

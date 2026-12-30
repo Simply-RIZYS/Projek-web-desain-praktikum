@@ -1,0 +1,110 @@
+[
+  {
+    "id": "M01",
+    "nama": "Textured Quiff Fade",
+    "kategori": "Laki-laki",
+    "foto": "01-quiff-fade.png",
+    "deskripsi": "Bagian atas bervolume sedang ditata naik menyamping membentuk jambul bertekstur ringan, dipadukan fade tipis rapi di samping dan belakang.",
+    "aktif": true,
+    "urutan": 1
+  },
+  {
+    "id": "M02",
+    "nama": "Curly Top High Fade",
+    "kategori": "Laki-laki",
+    "foto": "02-curly-top-high-fade.png",
+    "deskripsi": "Rambut ikal keriting rapat bervolume di bagian atas yang jatuh ringan ke dahi, dipadukan high skin fade bersih serta line-up tegas.",
+    "aktif": true,
+    "urutan": 2
+  },
+  {
+    "id": "M03",
+    "nama": "Pixie Cut",
+    "kategori": "Perempuan",
+    "foto": "03-pixie-cut.png",
+    "deskripsi": "Potongan pendek ber-layer lembut dengan mahkota bervolume halus, poni tipis membingkai wajah, serta area telinga dan tengkuk meruncing rapi.",
+    "aktif": true,
+    "urutan": 3
+  },
+  {
+    "id": "M04",
+    "nama": "Comma Hair",
+    "kategori": "Laki-laki",
+    "foto": "04-comma-hair.png",
+    "deskripsi": "Rambut hitam panjang sedang dengan belahan tengah agak menyamping, poni melengkung ke dalam membentuk huruf C di dahi, dan sisi taper rapi.",
+    "aktif": true,
+    "urutan": 4
+  },
+  {
+    "id": "M05",
+    "nama": "French Crop",
+    "kategori": "Laki-laki",
+    "foto": "05-french-crop.png",
+    "deskripsi": "Rambut atas pendek bertekstur disisir ke depan dengan poni agak choppy di atas dahi, dipadukan mid-to-high skin fade bersih di samping dan belakang.",
+    "aktif": true,
+    "urutan": 5
+  },
+  {
+    "id": "M06",
+    "nama": "Pixie Bob Wanita",
+    "kategori": "Perempuan",
+    "foto": "06-pixie-bob-wanita.png",
+    "deskripsi": "Potongan pendek feminin perpaduan pixie dan bob ber-layer penuh di mahkota kepala dengan poni tipis menyamping yang membingkai tulang pipi.",
+    "aktif": true,
+    "urutan": 6
+  },
+  {
+    "id": "M07",
+    "nama": "Two Block Natural",
+    "kategori": "Laki-laki",
+    "foto": "07-two-block.png",
+    "deskripsi": "Rambut hitam panjang sedang di bagian atas dengan belahan tengah dan jatuhan poni natural, dikontraskan sisi samping serta belakang undercut rapi.",
+    "aktif": true,
+    "urutan": 7
+  },
+  {
+    "id": "M08",
+    "nama": "Perm Curly Fringe",
+    "kategori": "Laki-laki",
+    "foto": "08-perm-curly-fringe.png",
+    "deskripsi": "Rambut atas bertekstur ikal bergelombang longgar hasil perm yang bervolume dengan poni keriting di dahi, dipadukan taper fade bersih di telinga.",
+    "aktif": true,
+    "urutan": 8
+  },
+  {
+    "id": "M09",
+    "nama": "Two Block Fringe & Razor Line",
+    "kategori": "Laki-laki",
+    "foto": "09-two-block.png",
+    "deskripsi": "Rambut atas lurus bervolume dengan poni penuh ber-layer tipis menutup dahi, dipadukan undercut gelap dan aksen dua garis cukur di belakang telinga.",
+    "aktif": true,
+    "urutan": 9
+  },
+  {
+    "id": "M10",
+    "nama": "Low Taper Fade",
+    "kategori": "Laki-laki",
+    "foto": "10-taper-fade.png",
+    "deskripsi": "Rambut atas hitam lurus panjang sedang ber-layer yang mengembang rapi, dipadukan low taper fade halus pada jambang, belakang telinga, dan tengkuk.",
+    "aktif": true,
+    "urutan": 10
+  },
+  {
+    "id": "M11",
+    "nama": "Spiky Textured Crop",
+    "kategori": "Laki-laki",
+    "foto": "11-spiky-textured-crop.png",
+    "deskripsi": "Rambut atas pendek-sedang bertekstur tajam dengan mahkota ditata berdiri ringan dan bagian depan mengarah ke depan, dipadukan low taper fade rapi.",
+    "aktif": true,
+    "urutan": 11
+  },
+  {
+    "id": "M12",
+    "nama": "Relaxed Side Part",
+    "kategori": "Laki-laki",
+    "foto": "12-side-part.png",
+    "deskripsi": "Rambut panjang sedang ditata belah samping bervolume ringan menyapu ke belakang dengan aksen highlight depan serta sisi samping dan tengkuk ditaper rapi.",
+    "aktif": true,
+    "urutan": 12
+  }
+]

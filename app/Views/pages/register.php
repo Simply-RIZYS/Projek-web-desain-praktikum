@@ -10,7 +10,7 @@ $lama  = $lama ?? [];
       <h2 class="bebas" style="font-size: 34px">Daftar Akun Pelanggan</h2>
 
       <?php if ($galat) : ?>
-        <div class="notice red" role="alert" data-auth-alert style="margin:10px 0;font-weight:600"><?= esc($galat) ?></div>
+        <div hidden data-auth-alert><?= esc($galat) ?></div>
       <?php endif; ?>
 
       <form method="post" action="<?= site_url('register') ?>">
@@ -49,10 +49,10 @@ $lama  = $lama ?? [];
         </button>
       </form>
 
-      <p class="small muted" style="text-align: center">
+      <p class="small muted" style="text-align: center; margin-top: 12px">
         Sudah punya akun? <a href="<?= site_url('login') ?>"><b>Login</b></a>
       </p>
     </div>
   </div>
 </section>
-<script src="<?= base_url('assets/js/password-toggle.js') ?>" defer></script>
+<script src="<?= base_url('assets/js/password-toggle.js?v=2') ?>" defer></script>

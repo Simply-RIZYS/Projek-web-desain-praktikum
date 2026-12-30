@@ -2,13 +2,6 @@
 
 namespace App\Libraries;
 
-/**
- * Pengelolaan notifikasi per pengguna.
- *
- * Notifikasi disimpan di assets/data/notifikasi.json. Class ini hanya
- * mengurus data (tambah, daftar, tandai dibaca, hapus); controller
- * mengatur akses dan tampilan.
- */
 class PengelolaanNotifikasi
 {
     private PenyimpananData $penyimpanan;
@@ -18,9 +11,6 @@ class PengelolaanNotifikasi
         $this->penyimpanan = $penyimpanan ?? new PenyimpananData();
     }
 
-    /**
-     * Tambah satu notifikasi untuk pengguna.
-     */
     public function tambah(int $userId, string $teks): bool
     {
         $teks = trim($teks);
@@ -44,9 +34,6 @@ class PengelolaanNotifikasi
         return true;
     }
 
-    /**
-     * Kirim notifikasi ke semua pengguna dengan peran tertentu.
-     */
     public function tambahUntukPeran(string $peran, string $teks): void
     {
         foreach ($this->penyimpanan->baca('pengguna') as $pengguna) {
@@ -57,7 +44,7 @@ class PengelolaanNotifikasi
     }
 
     /**
-     * @return list<array<string, mixed>> Terbaru lebih dulu.
+     * @return list<array<string, mixed>>
      */
     public function milik(int $userId): array
     {

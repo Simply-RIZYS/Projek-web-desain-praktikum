@@ -1,16 +1,191 @@
 [
-  {
-    "id": 103,
-    "userId": 1,
-    "text": "Booking ALS-1001 selesai: Smoothing, Sabtu 5 Sep 2026 jam 10.00.",
-    "time": "2026-09-05T10:40:00",
-    "read": true
-  },
-  {
-    "id": 104,
-    "userId": 4,
-    "text": "Booking ALS-1002 selesai. Terima kasih telah datang!",
-    "time": "2026-12-01T14:40:00",
-    "read": true
-  }
+    {
+        "id": 129,
+        "userId": 2,
+        "text": "Booking ALS-1005 (Indra) -> Hadir oleh Ari",
+        "time": "2026-12-28T21:32:28",
+        "read": false
+    },
+    {
+        "id": 128,
+        "userId": 4,
+        "text": "Booking ALS-1005: status berubah menjadi Hadir. Alasan: hadir",
+        "time": "2026-12-28T21:32:28",
+        "read": false
+    },
+    {
+        "id": 127,
+        "userId": 2,
+        "text": "Booking baru: ALS-1005 dari Indra untuk Ari.",
+        "time": "2026-12-28T21:30:17",
+        "read": false
+    },
+    {
+        "id": 126,
+        "userId": 4,
+        "text": "Booking ALS-1005 berhasil: Ari, Selasa, 29 Des 2026 jam 10:00.",
+        "time": "2026-12-28T21:30:17",
+        "read": false
+    },
+    {
+        "id": 125,
+        "userId": 3,
+        "text": "Booking ALS-1004 untuk Anda -> Sedang Dilayani",
+        "time": "2026-12-28T21:29:07",
+        "read": false
+    },
+    {
+        "id": 124,
+        "userId": 2,
+        "text": "Booking ALS-1004 (Indra) -> Sedang Dilayani oleh Nawawi",
+        "time": "2026-12-28T21:29:07",
+        "read": false
+    },
+    {
+        "id": 123,
+        "userId": 4,
+        "text": "Booking ALS-1004: status berubah menjadi Sedang Dilayani",
+        "time": "2026-12-28T21:29:07",
+        "read": false
+    },
+    {
+        "id": 122,
+        "userId": 3,
+        "text": "Booking ALS-1004 untuk Anda -> Hadir",
+        "time": "2026-12-28T21:28:57",
+        "read": false
+    },
+    {
+        "id": 121,
+        "userId": 2,
+        "text": "Booking ALS-1004 (Indra) -> Hadir oleh Nawawi",
+        "time": "2026-12-28T21:28:57",
+        "read": false
+    },
+    {
+        "id": 120,
+        "userId": 4,
+        "text": "Booking ALS-1004: status berubah menjadi Hadir",
+        "time": "2026-12-28T21:28:57",
+        "read": false
+    },
+    {
+        "id": 119,
+        "userId": 3,
+        "text": "Booking baru untuk Anda: ALS-1004, Senin, 28 Des 2026 jam 21:30.",
+        "time": "2026-12-28T21:28:41",
+        "read": false
+    },
+    {
+        "id": 118,
+        "userId": 2,
+        "text": "Booking baru: ALS-1004 dari Indra untuk Nawawi.",
+        "time": "2026-12-28T21:28:41",
+        "read": false
+    },
+    {
+        "id": 117,
+        "userId": 4,
+        "text": "Booking ALS-1004 berhasil: Nawawi, Senin, 28 Des 2026 jam 21:30.",
+        "time": "2026-12-28T21:28:41",
+        "read": false
+    },
+    {
+        "id": 116,
+        "userId": 3,
+        "text": "Booking ALS-1003 untuk Anda -> Selesai",
+        "time": "2026-12-28T19:29:04",
+        "read": false
+    },
+    {
+        "id": 115,
+        "userId": 2,
+        "text": "Booking ALS-1003 (Indra) -> Selesai oleh Nawawi",
+        "time": "2026-12-28T19:29:04",
+        "read": false
+    },
+    {
+        "id": 114,
+        "userId": 4,
+        "text": "Booking ALS-1003: status berubah menjadi Selesai",
+        "time": "2026-12-28T19:29:04",
+        "read": true
+    },
+    {
+        "id": 113,
+        "userId": 3,
+        "text": "Booking ALS-1003 untuk Anda -> Sedang Dilayani",
+        "time": "2026-12-28T19:28:59",
+        "read": false
+    },
+    {
+        "id": 112,
+        "userId": 2,
+        "text": "Booking ALS-1003 (Indra) -> Sedang Dilayani oleh Nawawi",
+        "time": "2026-12-28T19:28:59",
+        "read": false
+    },
+    {
+        "id": 111,
+        "userId": 4,
+        "text": "Booking ALS-1003: status berubah menjadi Sedang Dilayani",
+        "time": "2026-12-28T19:28:59",
+        "read": true
+    },
+    {
+        "id": 110,
+        "userId": 3,
+        "text": "Booking ALS-1003 untuk Anda -> Hadir",
+        "time": "2026-12-28T19:28:48",
+        "read": false
+    },
+    {
+        "id": 109,
+        "userId": 2,
+        "text": "Booking ALS-1003 (Indra) -> Hadir oleh Nawawi",
+        "time": "2026-12-28T19:28:48",
+        "read": false
+    },
+    {
+        "id": 108,
+        "userId": 4,
+        "text": "Booking ALS-1003: status berubah menjadi Hadir",
+        "time": "2026-12-28T19:28:48",
+        "read": true
+    },
+    {
+        "id": 107,
+        "userId": 3,
+        "text": "Booking baru untuk Anda: ALS-1003, Senin, 28 Des 2026 jam 19:30.",
+        "time": "2026-12-28T19:27:45",
+        "read": false
+    },
+    {
+        "id": 106,
+        "userId": 2,
+        "text": "Booking baru: ALS-1003 dari Indra untuk Nawawi.",
+        "time": "2026-12-28T19:27:45",
+        "read": false
+    },
+    {
+        "id": 105,
+        "userId": 4,
+        "text": "Booking ALS-1003 berhasil: Nawawi, Senin, 28 Des 2026 jam 19:30.",
+        "time": "2026-12-28T19:27:45",
+        "read": true
+    },
+    {
+        "id": 103,
+        "userId": 1,
+        "text": "Booking ALS-1001 selesai: Smoothing, Sabtu 5 Sep 2026 jam 10.00.",
+        "time": "2026-09-05T10:40:00",
+        "read": true
+    },
+    {
+        "id": 104,
+        "userId": 4,
+        "text": "Booking ALS-1002 selesai. Terima kasih telah datang!",
+        "time": "2026-12-01T14:40:00",
+        "read": true
+    }
 ]

@@ -5,8 +5,10 @@
 /** @var list<array<string, mixed>> $penggunaSemua */
 /** @var list<array<string, mixed>> $pencukurSemua */
 /** @var list<array<string, mixed>> $layananSemua */
+/** @var list<array<string, mixed>> $modelSemua */
 
 $tampilAksi = $tampilAksi ?? false;
+$modelSemua = $modelSemua ?? [];
 ?>
 <?php if ($daftar === []) : ?>
   <div class="empty">Belum ada data pemesanan.</div>
@@ -24,9 +26,12 @@ $tampilAksi = $tampilAksi ?? false;
         </tr>
         <?php foreach ($daftar as $b) : ?>
           <?php
-          $c      = cari_pengguna($penggunaSemua, $b['customerId']);
-          $barber = cari_pencukur($pencukurSemua, $b['barberId']);
-          $boleh  = bisa_batalkan($b, $pengguna, $pencukurSemua);
+          $c             = cari_pengguna($penggunaSemua, $b['customerId']);
+          $barber        = cari_pencukur($pencukurSemua, $b['barberId']);
+          $boleh         = bisa_batalkan($b, $pengguna, $pencukurSemua);
+          $modelBooking  = !empty($b['modelId']) ? cari_model($modelSemua, $b['modelId']) : null;
+          $modelLain     = trim((string) ($b['modelLain'] ?? ''));
+          $catatanBarber = trim((string) ($b['catatanBarber'] ?? ''));
           ?>
           <tr>
             <td>
@@ -41,6 +46,18 @@ $tampilAksi = $tampilAksi ?? false;
             <td>
               <?= nama_layanan_booking($b, $layananSemua) ?><br>
               <small class="muted"><?= esc(harga_booking($b, $layananSemua)) ?></small>
+              <?php if ($modelBooking !== null || $modelLain !== '' || $catatanBarber !== '') : ?>
+                <div class="booking-mini-tags">
+                  <?php if ($modelBooking !== null) : ?>
+                    <span class="tag gray">✂ <?= esc((string) ($modelBooking['nama'] ?? '')) ?></span>
+                  <?php elseif ($modelLain !== '') : ?>
+                    <span class="tag orange">✂ Model Lain</span>
+                  <?php endif; ?>
+                  <?php if ($catatanBarber !== '') : ?>
+                    <span class="tag">📝 Catatan</span>
+                  <?php endif; ?>
+                </div>
+              <?php endif; ?>
             </td>
             <td><?= tag_status($b['status']) ?></td>
             <td>
@@ -92,7 +109,49 @@ $tampilAksi = $tampilAksi ?? false;
                 <?php endif; ?>
               <?php endif; ?>
 
-              <a class="btn ghost sm" href="<?= site_url('booking/detail/' . $b['id']) ?>">Detail</a>
+              <?php
+              $warnaStatus = [
+                  'Diterima'        => 'blue',
+                  'Hadir'           => 'green',
+                  'Sedang Dilayani' => 'orange',
+                  'Selesai'         => 'green',
+                  'Dibatalkan'      => 'red',
+              ];
+              $statusBooking = (string) ($b['status'] ?? '');
+              $riwayatModal  = [];
+              foreach ($b['history'] ?? [] as $h) {
+                  $st = (string) ($h['status'] ?? '');
+                  $riwayatModal[] = [
+                      'statusLabel' => label_status($st),
+                      'by'          => (string) ($h['by'] ?? '-'),
+                      'time'        => !empty($h['time']) ? date('H.i.s', strtotime((string) $h['time'])) : '-',
+                      'reason'      => (string) ($h['reason'] ?? ''),
+                  ];
+              }
+              $dataDetail = json_encode([
+                  'code'          => (string) ($b['code'] ?? ''),
+                  'customerName'  => $c !== null ? (string) ($c['name'] ?? '-') : '-',
+                  'customerPhone' => $c !== null ? (string) ($c['phone'] ?? '') : '',
+                  'barberName'    => $barber !== null ? (string) ($barber['name'] ?? '-') : '-',
+                  'modelId'       => $modelBooking !== null ? (string) ($modelBooking['id'] ?? '') : '',
+                  'modelName'     => $modelBooking !== null ? (string) ($modelBooking['nama'] ?? '') : '',
+                  'modelCategory' => $modelBooking !== null ? (string) ($modelBooking['kategori'] ?? '') : '',
+                  'modelFotoUrl'  => $modelBooking !== null ? resolve_foto_url((string) ($modelBooking['foto'] ?? '')) : '',
+                  'modelDesc'     => $modelBooking !== null ? (string) ($modelBooking['deskripsi'] ?? '') : '',
+                  'modelLain'     => $modelLain,
+                  'catatanBarber' => $catatanBarber,
+                  'services'      => array_values(array_map(
+                      static fn (array $s): string => (string) ($s['name'] ?? ''),
+                      layanan_booking($b, $layananSemua)
+                  )),
+                  'total'       => (string) harga_booking($b, $layananSemua),
+                  'timeLabel'   => tanggal_indo($b['date'] ?? null) . ', ' . jam_tampil((string) ($b['time'] ?? '')),
+                  'statusLabel' => label_status($statusBooking),
+                  'statusColor' => $warnaStatus[$statusBooking] ?? 'gray',
+                  'history'     => $riwayatModal,
+              ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+              ?>
+              <button class="btn ghost sm" type="button" data-booking-detail="<?= esc($dataDetail ?: '{}') ?>">Detail</button>
             </td>
           </tr>
         <?php endforeach; ?>

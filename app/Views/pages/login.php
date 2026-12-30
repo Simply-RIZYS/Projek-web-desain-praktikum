@@ -7,10 +7,10 @@ $galat = $galat ?? null;
   <div class="wrap">
     <div class="card form-card">
       <h2 class="bebas" style="font-size: 34px">Login</h2>
-      <p class="muted small">Silahkan Login Ke Akun anda</p>
+      <p class="muted small" style="margin-bottom: 14px">Silahkan Login Ke Akun anda</p>
 
       <?php if ($galat) : ?>
-        <div class="notice red" role="alert" data-auth-alert style="margin:10px 0;font-weight:600"><?= esc($galat) ?></div>
+        <div hidden data-auth-alert><?= esc($galat) ?></div>
       <?php endif; ?>
 
       <form method="post" action="<?= site_url('login') ?>">
@@ -39,10 +39,10 @@ $galat = $galat ?? null;
         <button class="btn" type="submit" style="width: 100%; justify-content: center">Login</button>
       </form>
 
-      <p class="small muted" style="text-align: center">
+      <p class="small muted" style="text-align: center; margin-top: 12px">
         Belum punya akun? <a href="<?= site_url('register') ?>"><b>Daftar di sini</b></a>
       </p>
     </div>
   </div>
 </section>
-<script src="<?= base_url('assets/js/password-toggle.js') ?>" defer></script>
+<script src="<?= base_url('assets/js/password-toggle.js?v=2') ?>" defer></script>

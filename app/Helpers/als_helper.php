@@ -211,10 +211,66 @@ if (!function_exists('harga_booking')) {
     }
 }
 
+if (!function_exists('resolve_foto_url')) {
+    function resolve_foto_url(string $foto): string
+    {
+        $foto = trim($foto);
+        if ($foto === '') {
+            return '';
+        }
+
+        if (str_starts_with($foto, 'data:image/') || str_starts_with($foto, 'http://') || str_starts_with($foto, 'https://')) {
+            return $foto;
+        }
+
+        return base_url('assets/Foto/' . rawurlencode($foto));
+    }
+}
+
 if (!function_exists('kartu_foto')) {
     function kartu_foto(string $berkas): string
     {
-        return '<div class="photo-card"><img src="' . esc(base_url('assets/Foto/' . rawurlencode($berkas)), 'attr') . '" alt="Hasil cukur ALS Brother" loading="lazy"></div>';
+        return '<div class="photo-card"><img src="' . esc(resolve_foto_url($berkas), 'attr') . '" alt="Hasil cukur ALS Brother" loading="lazy"></div>';
+    }
+}
+
+if (!function_exists('cari_model')) {
+    function cari_model(array $daftar, $id): ?array
+    {
+        foreach ($daftar as $model) {
+            if ((string) ($model['id'] ?? '') === (string) $id) {
+                return $model;
+            }
+        }
+
+        return null;
+    }
+}
+
+if (!function_exists('model_terurut')) {
+    /**
+     * @return list<array<string, mixed>>
+     */
+    function model_terurut(array $daftar, bool $hanyaAktif = true): array
+    {
+        $hasil = [];
+        foreach ($daftar as $item) {
+            if ($hanyaAktif && empty($item['aktif'])) {
+                continue;
+            }
+            $hasil[] = $item;
+        }
+
+        usort($hasil, static function (array $a, array $b): int {
+            $cmp = (int) ($a['urutan'] ?? 999) <=> (int) ($b['urutan'] ?? 999);
+            if ($cmp !== 0) {
+                return $cmp;
+            }
+
+            return strcmp((string) ($a['id'] ?? ''), (string) ($b['id'] ?? ''));
+        });
+
+        return $hasil;
     }
 }
 

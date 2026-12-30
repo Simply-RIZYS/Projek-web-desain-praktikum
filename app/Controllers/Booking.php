@@ -5,9 +5,6 @@ namespace App\Controllers;
 use App\Libraries\AturanBooking;
 use App\Libraries\PengelolaanNotifikasi;
 
-/**
- * Alur booking pelanggan, detail, pembatalan, dan perubahan status.
- */
 class Booking extends BaseController
 {
     private AturanBooking $aturanBooking;
@@ -29,15 +26,29 @@ class Booking extends BaseController
             $data['pencukur'],
             static fn (array $b): bool => !empty($b['online'])
         ));
-        $barberId = (int) ($this->request->getGet('barber') ?? 0);
-        $tanggal  = trim((string) ($this->request->getGet('tanggal') ?? ''));
+        $barberId      = (int) ($this->request->getGet('barber') ?? 0);
+        $tanggal       = trim((string) ($this->request->getGet('tanggal') ?? ''));
+        $terpilih      = $this->request->getGet('layanan');
+        $terpilih      = is_array($terpilih) ? array_values(array_unique(array_map('strval', $terpilih))) : [];
+        $modelId       = trim((string) ($this->request->getGet('model') ?? ''));
+        $modelTerpilih = $modelId !== '' ? cari_model($data['models'], $modelId) : null;
+        if ($modelTerpilih === null) {
+            $modelId = '';
+        }
+
+        if ($barberId <= 0 && $online !== []) {
+            $barberId = (int) $online[0]['id'];
+        }
+        if ($tanggal === '') {
+            $tanggal = date('Y-m-d');
+        }
 
         $langkah   = 1;
         $slots     = [];
         $pesanSlot = '';
         $barber    = null;
 
-        if ($barberId > 0 || $tanggal !== '') {
+        if ($online !== [] && $barberId > 0) {
             $barber = $this->cariBerdasarkanId($online, $barberId);
 
             if ($barber === null) {
@@ -61,8 +72,13 @@ class Booking extends BaseController
             'pencukurOnline' => $online,
             'slots'          => $slots,
             'pesanSlot'      => $pesanSlot,
-            'terpilih'       => [],
+            'terpilih'       => $terpilih,
             'jamTerpilih'    => '',
+            'modelId'        => $modelId,
+            'modelTerpilih'  => $modelTerpilih,
+            'modeModel'      => 'gallery',
+            'modelLain'      => '',
+            'catatanBarber'  => '',
             'galat'          => null,
         ]), 'Booking Online — ALS Brother');
     }
@@ -74,12 +90,28 @@ class Booking extends BaseController
             return $redirect;
         }
 
-        $data     = $this->dataBooking();
-        $barberId = (int) ($this->request->getPost('barber') ?? 0);
-        $tanggal  = trim((string) ($this->request->getPost('tanggal') ?? ''));
-        $jam      = trim((string) ($this->request->getPost('jam') ?? ''));
-        $ids      = $this->request->getPost('layanan');
-        $ids      = is_array($ids) ? array_values(array_unique(array_map('strval', $ids))) : [];
+        $data          = $this->dataBooking();
+        $barberId      = (int) ($this->request->getPost('barber') ?? 0);
+        $tanggal       = trim((string) ($this->request->getPost('tanggal') ?? ''));
+        $jam           = trim((string) ($this->request->getPost('jam') ?? ''));
+        $ids           = $this->request->getPost('layanan');
+        $ids           = is_array($ids) ? array_values(array_unique(array_map('strval', $ids))) : [];
+        $modeModel     = trim((string) ($this->request->getPost('mode_model') ?? 'gallery'));
+        $modeModel     = $modeModel === 'lain' ? 'lain' : 'gallery';
+        $modelId       = trim((string) ($this->request->getPost('model_id') ?? ''));
+        $modelLain     = trim((string) ($this->request->getPost('model_lain') ?? ''));
+        $catatanBarber = trim((string) ($this->request->getPost('catatan_barber') ?? ''));
+        $modelTerpilih = null;
+
+        if ($modeModel === 'lain') {
+            $modelId = '';
+        } else {
+            $modelLain     = '';
+            $modelTerpilih = $modelId !== '' ? cari_model($data['models'], $modelId) : null;
+            if ($modelTerpilih === null) {
+                $modelId = '';
+            }
+        }
 
         $galat  = null;
         $barber = $this->cariBerdasarkanId($data['pencukur'], $barberId);
@@ -136,6 +168,11 @@ class Booking extends BaseController
                 'pesanSlot'      => $pesanSlot,
                 'terpilih'       => $ids,
                 'jamTerpilih'    => $jam,
+                'modelId'        => $modelId,
+                'modelTerpilih'  => $modelTerpilih,
+                'modeModel'      => $modeModel,
+                'modelLain'      => $modelLain,
+                'catatanBarber'  => $catatanBarber,
                 'galat'          => $galat,
             ]), 'Booking Online — ALS Brother');
         }
@@ -152,18 +189,21 @@ class Booking extends BaseController
         }
 
         $booking = [
-            'id'         => $id,
-            'code'       => $code,
-            'customerId' => (int) $this->pengguna['id'],
-            'barberId'   => (int) $barber['id'],
-            'serviceId'  => $layananTerpilih[0]['id'],
-            'serviceIds' => array_map(static fn (array $s): string => (string) $s['id'], $layananTerpilih),
-            'date'       => $tanggal,
-            'time'       => $jam,
-            'status'     => 'Diterima',
-            'price'      => $harga,
-            'priceLabel' => total_layanan($layananTerpilih),
-            'history'    => [[
+            'id'            => $id,
+            'code'          => $code,
+            'customerId'    => (int) $this->pengguna['id'],
+            'barberId'      => (int) $barber['id'],
+            'serviceId'     => $layananTerpilih[0]['id'],
+            'serviceIds'    => array_map(static fn (array $s): string => (string) $s['id'], $layananTerpilih),
+            'modelId'       => $modelId !== '' ? $modelId : null,
+            'modelLain'     => $modelLain,
+            'catatanBarber' => $catatanBarber,
+            'date'          => $tanggal,
+            'time'          => $jam,
+            'status'        => 'Diterima',
+            'price'         => $harga,
+            'priceLabel'    => total_layanan($layananTerpilih),
+            'history'       => [[
                 'time'   => date('Y-m-d\TH:i:s'),
                 'status' => 'Diterima',
                 'by'     => 'Sistem',
@@ -197,6 +237,7 @@ class Booking extends BaseController
         }
 
         $this->session->setFlashdata('pesan', 'Booking sukses! Kode: ' . $code);
+        $this->session->setFlashdata('clear_selected_model', '1');
 
         return redirect()->to(site_url('dashboard') . '?tab=booking-saya');
     }
@@ -223,6 +264,9 @@ class Booking extends BaseController
             return redirect()->to(site_url('dashboard'));
         }
 
+        $modelSemua   = $this->store->baca('model-cukuran');
+        $modelDipilih = !empty($booking['modelId']) ? cari_model($modelSemua, $booking['modelId']) : null;
+
         return $this->tampilkan('booking_detail', [
             'halaman'         => 'dashboard',
             'booking'         => $booking,
@@ -231,6 +275,7 @@ class Booking extends BaseController
             'layananBooking'  => layanan_booking($booking, $data['layanan']),
             'layananSemua'    => $data['layanan'],
             'pencukurSemua'   => $data['pencukur'],
+            'modelDipilih'    => $modelDipilih,
             'bisaBatal'       => bisa_batalkan($booking, $this->pengguna, $data['pencukur']),
         ], 'Detail Pemesanan ' . $booking['code']);
     }
@@ -422,6 +467,9 @@ class Booking extends BaseController
     private function perluPelanggan()
     {
         if ($this->pengguna === null) {
+            $model = trim((string) ($this->request->getGet('model') ?? ''));
+            $tujuan = site_url('booking') . ($model !== '' ? '?model=' . rawurlencode($model) : '');
+            $this->session->set('als_redirect_booking', $tujuan);
             $this->session->setFlashdata('galat', 'Silakan login terlebih dahulu untuk booking.');
 
             return redirect()->to(site_url('login'));
@@ -437,7 +485,7 @@ class Booking extends BaseController
     }
 
     /**
-     * @return array{pencukur: array, layanan: array, kategori: array, pemesanan: array}
+     * @return array{pencukur: array, layanan: array, kategori: array, pemesanan: array, models: array}
      */
     private function dataBooking(): array
     {
@@ -446,6 +494,7 @@ class Booking extends BaseController
             'layanan'   => $this->store->baca('layanan'),
             'kategori'  => $this->store->baca('kategori-layanan'),
             'pemesanan' => $this->store->baca('pemesanan'),
+            'models'    => model_terurut($this->store->baca('model-cukuran'), true),
         ];
     }
 
@@ -486,9 +535,6 @@ class Booking extends BaseController
         return null;
     }
 
-    /**
-     * Kirim notifikasi perubahan status ke pelanggan, admin, dan pencukur.
-     */
     private function kirimNotifikasiStatus(array $booking, array $pencukur, string $status, string $alasan = ''): void
     {
         $notifikasi = new PengelolaanNotifikasi($this->store);

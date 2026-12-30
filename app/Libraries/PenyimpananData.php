@@ -4,12 +4,6 @@ namespace App\Libraries;
 
 use RuntimeException;
 
-/**
- * Penyimpanan data berbasis file JSON.
- *
- * Class ini hanya mengurus baca/tulis berkas di folder assets/data.
- * Aturan bisnis tidak ditaruh di sini.
- */
 class PenyimpananData
 {
     protected string $folder;

@@ -63,7 +63,15 @@ final class AturanBookingTest extends CIUnitTestCase
     {
         $layanan = [
             ['id' => 'P01', 'name' => 'Paket Hemat', 'category' => 'Paket', 'active' => true],
+            ['id' => 'P02', 'name' => 'Paket Royal', 'category' => 'Paket', 'active' => true],
             ['id' => 'L01', 'name' => 'Cukur Saja', 'category' => 'Cukur & Perawatan', 'active' => true],
+            ['id' => 'L04', 'name' => 'Basic Color', 'category' => 'Warna & Styling Rambut', 'active' => true],
+            ['id' => 'L05', 'name' => 'Perming', 'category' => 'Warna & Styling Rambut', 'active' => true],
+            ['id' => 'L08', 'name' => 'Smoothing', 'category' => 'Warna & Styling Rambut', 'active' => true],
+            ['id' => 'L10', 'name' => 'Highlight', 'category' => 'Warna & Styling Rambut', 'active' => true],
+            ['id' => 'L11', 'name' => 'Warna Full', 'category' => 'Warna & Styling Rambut', 'active' => true],
+            ['id' => 'L13', 'name' => 'Keramas', 'category' => 'Cukur & Perawatan', 'active' => true],
+            ['id' => 'L14', 'name' => 'Keramas + Styling Produk', 'category' => 'Cukur & Perawatan', 'active' => true],
         ];
 
         $this->assertSame(
@@ -74,6 +82,31 @@ final class AturanBookingTest extends CIUnitTestCase
             'Paket tidak bisa digabung dengan layanan Cukur & Perawatan.',
             $this->aturan->validasiLayanan(['P01', 'L01'], $layanan)
         );
+        $this->assertSame(
+            'Hanya satu paket yang boleh dipilih dalam satu booking.',
+            $this->aturan->validasiLayanan(['P01', 'P02'], $layanan)
+        );
+        $this->assertSame(
+            'Layanan yang sama tidak boleh dipilih lebih dari sekali.',
+            $this->aturan->validasiLayanan(['L01', 'L01'], $layanan)
+        );
         $this->assertNull($this->aturan->validasiLayanan(['L01'], $layanan));
+        $this->assertSame(
+            'Hanya satu layanan dari kategori Warna & Styling Rambut yang boleh dipilih.',
+            $this->aturan->validasiLayanan(['L04', 'L05'], $layanan)
+        );
+        $this->assertSame(
+            'Perming atau Smoothing sudah termasuk cukur gratis, jadi Cukur Saja tidak perlu dipilih.',
+            $this->aturan->validasiLayanan(['L01', 'L05'], $layanan)
+        );
+        $this->assertSame(
+            'Perming atau Smoothing sudah termasuk cukur gratis, jadi Cukur Saja tidak perlu dipilih.',
+            $this->aturan->validasiLayanan(['L01', 'L08'], $layanan)
+        );
+        $this->assertNull($this->aturan->validasiLayanan(['L04'], $layanan));
+        $this->assertSame(
+            'Keramas + Styling sudah termasuk keramas, jadi Keramas tidak bisa dipilih.',
+            $this->aturan->validasiLayanan(['L13', 'L14'], $layanan)
+        );
     }
 }

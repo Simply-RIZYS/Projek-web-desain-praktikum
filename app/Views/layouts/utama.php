@@ -13,7 +13,6 @@ $namaDepan = $pengguna !== null ? explode(' ', trim((string) $pengguna['name']))
 $awalNama  = $pengguna !== null ? mb_substr((string) $pengguna['name'], 0, 1) : '';
 $pesan     = session()->getFlashdata('pesan');
 $galat     = session()->getFlashdata('galat');
-$authAlert = session()->getFlashdata('auth_alert');
 ?>
 <!doctype html>
 <html lang="id">
@@ -24,7 +23,7 @@ $authAlert = session()->getFlashdata('auth_alert');
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:,">
   <title><?= esc($judul) ?></title>
-  <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=15') ?>">
+  <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=22') ?>">
 </head>
 
 <body class="<?= $peranKelas ?>" data-halaman="<?= esc($halaman) ?>">
@@ -73,14 +72,14 @@ $authAlert = session()->getFlashdata('auth_alert');
 
   <main>
     <?php if ($pesan) : ?>
-      <div class="wrap">
-        <div class="notice green" role="status" <?= $authAlert ? 'data-auth-alert' : '' ?> style="margin-top:16px"><?= esc($pesan) ?></div>
-      </div>
+      <div hidden data-flash-alert><?= esc($pesan) ?></div>
     <?php endif; ?>
     <?php if ($galat) : ?>
-      <div class="wrap">
-        <div class="notice red" role="alert" style="margin-top:16px"><?= esc($galat) ?></div>
-      </div>
+      <div hidden data-flash-alert><?= esc($galat) ?></div>
+    <?php endif; ?>
+
+    <?php if (session()->getFlashdata('clear_selected_model')) : ?>
+      <div hidden data-clear-selected-model>1</div>
     <?php endif; ?>
 
     <?= $konten ?>
@@ -149,8 +148,8 @@ $authAlert = session()->getFlashdata('auth_alert');
       </div>
     </div>
   </footer>
-  <script src="<?= base_url('assets/js/confirm-actions.js') ?>" defer></script>
-  <script src="<?= base_url('assets/js/auth-alert.js') ?>" defer></script>
+  <script src="<?= base_url('assets/js/confirm-actions.js?v=2') ?>" defer></script>
+  <script src="<?= base_url('assets/js/auth-alert.js?v=2') ?>" defer></script>
 </body>
 
 </html>

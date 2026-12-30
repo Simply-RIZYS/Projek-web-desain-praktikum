@@ -1,82 +1,192 @@
 [
-  {
-    "id": 101,
-    "code": "ALS-1001",
-    "customerId": 1,
-    "barberId": 1,
-    "serviceId": "L08",
-    "date": "2026-09-05",
-    "time": "10:00",
-    "status": "Selesai",
-    "price": 200000,
-    "priceLabel": "200K",
-    "history": [
-      {
-        "time": "2026-09-01T09:00:00",
-        "status": "Diterima",
-        "by": "Sistem",
-        "reason": "Pemesanan terkonfirmasi otomatis"
-      },
-      {
-        "time": "2026-09-05T10:00:00",
-        "status": "Hadir",
-        "by": "Ari",
-        "reason": "Pelanggan datang"
-      },
-      {
-        "time": "2026-09-05T10:10:00",
-        "status": "Sedang Dilayani",
-        "by": "Ari",
-        "reason": "Mulai dilayani"
-      },
-      {
-        "time": "2026-09-05T10:40:00",
+    {
+        "id": 101,
+        "code": "ALS-1001",
+        "customerId": 1,
+        "barberId": 1,
+        "serviceId": "L08",
+        "date": "2026-09-05",
+        "time": "10:00",
         "status": "Selesai",
-        "by": "Ari",
-        "reason": "Layanan selesai"
-      }
-    ]
-  },
-  {
-    "id": 102,
-    "code": "ALS-1002",
-    "customerId": 4,
-    "barberId": 2,
-    "serviceId": "L01",
-    "serviceIds": [
-      "L01",
-      "L03"
-    ],
-    "date": "2026-12-01",
-    "time": "14:00",
-    "status": "Selesai",
-    "price": 30000,
-    "priceLabel": "30K",
-    "history": [
-      {
-        "time": "2026-11-28T10:00:00",
-        "status": "Diterima",
-        "by": "Sistem",
-        "reason": "Pemesanan terkonfirmasi otomatis"
-      },
-      {
-        "time": "2026-12-01T14:00:00",
-        "status": "Hadir",
-        "by": "Nawawi",
-        "reason": "Pelanggan datang"
-      },
-      {
-        "time": "2026-12-01T14:10:00",
-        "status": "Sedang Dilayani",
-        "by": "Nawawi",
-        "reason": "Mulai dilayani"
-      },
-      {
-        "time": "2026-12-01T14:40:00",
+        "price": 200000,
+        "priceLabel": "200K",
+        "history": [
+            {
+                "time": "2026-09-01T09:00:00",
+                "status": "Diterima",
+                "by": "Sistem",
+                "reason": "Pemesanan terkonfirmasi otomatis"
+            },
+            {
+                "time": "2026-09-05T10:00:00",
+                "status": "Hadir",
+                "by": "Ari",
+                "reason": "Pelanggan datang"
+            },
+            {
+                "time": "2026-09-05T10:10:00",
+                "status": "Sedang Dilayani",
+                "by": "Ari",
+                "reason": "Mulai dilayani"
+            },
+            {
+                "time": "2026-09-05T10:40:00",
+                "status": "Selesai",
+                "by": "Ari",
+                "reason": "Layanan selesai"
+            }
+        ]
+    },
+    {
+        "id": 102,
+        "code": "ALS-1002",
+        "customerId": 4,
+        "barberId": 2,
+        "serviceId": "L01",
+        "serviceIds": [
+            "L01",
+            "L03"
+        ],
+        "date": "2026-12-01",
+        "time": "14:00",
         "status": "Selesai",
-        "by": "Nawawi",
-        "reason": "Layanan selesai"
-      }
-    ]
-  }
+        "price": 30000,
+        "priceLabel": "30K",
+        "history": [
+            {
+                "time": "2026-11-28T10:00:00",
+                "status": "Diterima",
+                "by": "Sistem",
+                "reason": "Pemesanan terkonfirmasi otomatis"
+            },
+            {
+                "time": "2026-12-01T14:00:00",
+                "status": "Hadir",
+                "by": "Nawawi",
+                "reason": "Pelanggan datang"
+            },
+            {
+                "time": "2026-12-01T14:10:00",
+                "status": "Sedang Dilayani",
+                "by": "Nawawi",
+                "reason": "Mulai dilayani"
+            },
+            {
+                "time": "2026-12-01T14:40:00",
+                "status": "Selesai",
+                "by": "Nawawi",
+                "reason": "Layanan selesai"
+            }
+        ]
+    },
+    {
+        "id": 105,
+        "code": "ALS-1003",
+        "customerId": 4,
+        "barberId": 2,
+        "serviceId": "L01",
+        "serviceIds": [
+            "L01",
+            "L03"
+        ],
+        "date": "2026-12-28",
+        "time": "19:30",
+        "status": "Selesai",
+        "price": 30000,
+        "priceLabel": "Rp 30.000",
+        "history": [
+            {
+                "time": "2026-12-28T19:27:45",
+                "status": "Diterima",
+                "by": "Sistem",
+                "reason": "Pemesanan terkonfirmasi otomatis"
+            },
+            {
+                "time": "2026-12-28T19:28:48",
+                "status": "Hadir",
+                "by": "Nawawi",
+                "reason": "Pembaruan pencukur"
+            },
+            {
+                "time": "2026-12-28T19:28:59",
+                "status": "Sedang Dilayani",
+                "by": "Nawawi",
+                "reason": "Pembaruan pencukur"
+            },
+            {
+                "time": "2026-12-28T19:29:04",
+                "status": "Selesai",
+                "by": "Nawawi",
+                "reason": "Pembaruan pencukur"
+            }
+        ]
+    },
+    {
+        "id": 106,
+        "code": "ALS-1004",
+        "customerId": 4,
+        "barberId": 2,
+        "serviceId": "L01",
+        "serviceIds": [
+            "L01",
+            "L14",
+            "L15"
+        ],
+        "date": "2026-12-28",
+        "time": "21:30",
+        "status": "Sedang Dilayani",
+        "price": 55000,
+        "priceLabel": "Rp 55.000",
+        "history": [
+            {
+                "time": "2026-12-28T21:28:41",
+                "status": "Diterima",
+                "by": "Sistem",
+                "reason": "Pemesanan terkonfirmasi otomatis"
+            },
+            {
+                "time": "2026-12-28T21:28:57",
+                "status": "Hadir",
+                "by": "Nawawi",
+                "reason": "Pembaruan pencukur"
+            },
+            {
+                "time": "2026-12-28T21:29:07",
+                "status": "Sedang Dilayani",
+                "by": "Nawawi",
+                "reason": "Pembaruan pencukur"
+            }
+        ]
+    },
+    {
+        "id": 107,
+        "code": "ALS-1005",
+        "customerId": 4,
+        "barberId": 1,
+        "serviceId": "L01",
+        "serviceIds": [
+            "L01",
+            "L03",
+            "L04"
+        ],
+        "date": "2026-12-29",
+        "time": "10:00",
+        "status": "Hadir",
+        "price": 80000,
+        "priceLabel": "Rp 80.000",
+        "history": [
+            {
+                "time": "2026-12-28T21:30:17",
+                "status": "Diterima",
+                "by": "Sistem",
+                "reason": "Pemesanan terkonfirmasi otomatis"
+            },
+            {
+                "time": "2026-12-28T21:32:28",
+                "status": "Hadir",
+                "by": "Ari",
+                "reason": "hadir"
+            }
+        ]
+    }
 ]

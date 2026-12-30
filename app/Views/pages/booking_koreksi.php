@@ -18,7 +18,7 @@ $galat = $galat ?? null;
         <h3>Form Koreksi</h3>
 
         <?php if ($galat) : ?>
-          <div class="notice red" role="alert" style="margin:10px 0;font-weight:600"><?= esc($galat) ?></div>
+          <div hidden data-flash-alert><?= esc($galat) ?></div>
         <?php endif; ?>
 
         <form method="post" action="<?= site_url('booking/koreksi/' . $booking['id']) ?>" data-confirm="Simpan perubahan status booking ini?">

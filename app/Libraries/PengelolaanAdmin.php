@@ -2,12 +2,6 @@
 
 namespace App\Libraries;
 
-/**
- * Pengelolaan katalog layanan dan data pencukur oleh admin.
- *
- * Class ini memegang aturan bisnis CRUD (validasi, pencarian, tulis data).
- * Controller hanya mengatur alur: menampilkan form, redirect, dan flash message.
- */
 class PengelolaanAdmin
 {
     private PenyimpananData $penyimpanan;
@@ -20,8 +14,6 @@ class PengelolaanAdmin
     }
 
     /**
-     * Simpan layanan (tambah atau edit).
-     *
      * @param array<string, mixed> $input
      * @return array{galat: string|null, lama: array<string, mixed>, pesan: string|null}
      */
@@ -113,8 +105,6 @@ class PengelolaanAdmin
     }
 
     /**
-     * Simpan pencukur (tambah atau edit) beserta jadwal mingguan.
-     *
      * @param array<string, mixed> $input
      * @return array{galat: string|null, lama: array<string, mixed>, pesan: string|null}
      */
@@ -292,6 +282,247 @@ class PengelolaanAdmin
         $pesan = $daftar[$index]['name'] . ' sekarang ' . ($daftar[$index]['online'] ? 'Online' : 'Offline') . '.';
 
         return ['galat' => null, 'pesan' => $pesan];
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function daftarFotoFolder(): array
+    {
+        $dir = FCPATH . 'assets' . DIRECTORY_SEPARATOR . 'Foto';
+        if (!is_dir($dir)) {
+            return [];
+        }
+
+        $items = scandir($dir);
+        if (!is_array($items)) {
+            return [];
+        }
+
+        $hasil = [];
+        foreach ($items as $file) {
+            if ($file === '.' || $file === '..' || strtolower($file) === 'logo.png') {
+                continue;
+            }
+            if (!is_file($dir . DIRECTORY_SEPARATOR . $file)) {
+                continue;
+            }
+            $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+            if (in_array($ext, ['png', 'jpg', 'jpeg', 'webp'], true)) {
+                $hasil[] = $file;
+            }
+        }
+
+        natsort($hasil);
+
+        return array_values($hasil);
+    }
+
+    /**
+     * @param array<string, mixed> $input
+     * @return array{galat: string|null, pesan: string|null}
+     */
+    public function simpanModel(array $input): array
+    {
+        $id             = trim((string) ($input['id'] ?? ''));
+        $nama           = trim((string) ($input['nama'] ?? ''));
+        $kategori       = trim((string) ($input['kategori'] ?? ''));
+        $deskripsi      = trim((string) ($input['deskripsi'] ?? ''));
+        $urutan         = (int) ($input['urutan'] ?? 0);
+        $aktif          = (bool) ($input['aktif'] ?? false);
+        $fotoPilih      = basename(trim((string) ($input['foto'] ?? '')));
+        $fotoUploadData = trim((string) ($input['fotoUploadData'] ?? ''));
+
+        if ($nama === '') {
+            return ['galat' => 'Nama model cukuran wajib diisi.', 'pesan' => null];
+        }
+
+        if (!in_array($kategori, ['Laki-laki', 'Perempuan'], true)) {
+            return ['galat' => 'Kategori model harus Laki-laki atau Perempuan.', 'pesan' => null];
+        }
+
+        $fotoFinal = '';
+        if ($fotoUploadData !== '') {
+            if (!preg_match('/^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+\/=]+$/', $fotoUploadData)
+                || strlen($fotoUploadData) > 2 * 1024 * 1024) {
+                return ['galat' => 'Format foto unggahan tidak valid atau ukurannya melebihi batas.', 'pesan' => null];
+            }
+            $fotoFinal = $fotoUploadData;
+        } elseif ($fotoPilih !== '') {
+            $fotoFinal = $fotoPilih;
+        }
+
+        $daftar = $this->penyimpanan->baca('model-cukuran');
+
+        if ($id !== '') {
+            $index = $this->indexBerdasarkanId($daftar, $id);
+            if ($index === null) {
+                return ['galat' => 'Model cukuran yang akan diedit tidak ditemukan.', 'pesan' => null];
+            }
+
+            if ($fotoFinal === '') {
+                $fotoFinal = (string) ($daftar[$index]['foto'] ?? '');
+            }
+            if ($fotoFinal === '') {
+                return ['galat' => 'Pilih foto dari folder Foto atau unggah foto baru.', 'pesan' => null];
+            }
+
+            $urutanLama     = (int) ($daftar[$index]['urutan'] ?? ($index + 1));
+            $urutanBaru     = $urutan > 0 ? $urutan : $urutanLama;
+            $daftar[$index] = [
+                'id'        => $id,
+                'nama'      => $nama,
+                'kategori'  => $kategori,
+                'foto'      => $fotoFinal,
+                'deskripsi' => $deskripsi,
+                'aktif'     => $aktif,
+                'urutan'    => $urutanBaru,
+            ];
+            $pesan = 'Model cukuran "' . $nama . '" berhasil diperbarui.';
+        } else {
+            if ($fotoFinal === '') {
+                return ['galat' => 'Pilih foto dari folder Foto atau unggah foto baru.', 'pesan' => null];
+            }
+
+            $maxId     = 0;
+            $maxUrutan = 0;
+            foreach ($daftar as $baris) {
+                $angka = (int) preg_replace('/\D/', '', (string) ($baris['id'] ?? ''));
+                if ($angka > $maxId) {
+                    $maxId = $angka;
+                }
+                $u = (int) ($baris['urutan'] ?? 0);
+                if ($u > $maxUrutan) {
+                    $maxUrutan = $u;
+                }
+            }
+
+            $id        = 'M' . str_pad((string) ($maxId + 1), 2, '0', STR_PAD_LEFT);
+            $daftar[]  = [
+                'id'        => $id,
+                'nama'      => $nama,
+                'kategori'  => $kategori,
+                'foto'      => $fotoFinal,
+                'deskripsi' => $deskripsi,
+                'aktif'     => $aktif,
+                'urutan'    => $urutan > 0 ? $urutan : ($maxUrutan + 1),
+            ];
+            $pesan = 'Model cukuran baru "' . $nama . '" ditambahkan.';
+        }
+
+        $daftar = $this->rapikanUrutanModel($daftar, $id);
+        $this->penyimpanan->tulis('model-cukuran', $daftar);
+
+        return ['galat' => null, 'pesan' => $pesan];
+    }
+
+    /**
+     * @return array{galat: string|null, pesan: string|null}
+     */
+    public function ubahUrutanModel(string $id, string $arah): array
+    {
+        $daftar = $this->rapikanUrutanModel($this->penyimpanan->baca('model-cukuran'));
+        $index  = $this->indexBerdasarkanId($daftar, $id);
+
+        if ($index === null) {
+            return ['galat' => 'Model cukuran tidak ditemukan.', 'pesan' => null];
+        }
+
+        $target = $arah === 'naik' ? $index - 1 : $index + 1;
+        if ($target < 0 || $target >= count($daftar)) {
+            return ['galat' => null, 'pesan' => 'Urutan model sudah di posisi paling ' . ($arah === 'naik' ? 'atas.' : 'bawah.')];
+        }
+
+        $sementara       = $daftar[$index];
+        $daftar[$index]  = $daftar[$target];
+        $daftar[$target] = $sementara;
+
+        foreach ($daftar as $i => $item) {
+            $daftar[$i]['urutan'] = $i + 1;
+        }
+
+        $this->penyimpanan->tulis('model-cukuran', $daftar);
+
+        return ['galat' => null, 'pesan' => 'Urutan model "' . $sementara['nama'] . '" diperbarui.'];
+    }
+
+    /**
+     * @return array{galat: string|null, pesan: string|null}
+     */
+    public function toggleAktifModel(string $id): array
+    {
+        $daftar = $this->penyimpanan->baca('model-cukuran');
+        $index  = $this->indexBerdasarkanId($daftar, $id);
+
+        if ($index === null) {
+            return ['galat' => 'Model cukuran tidak ditemukan.', 'pesan' => null];
+        }
+
+        $daftar[$index]['aktif'] = empty($daftar[$index]['aktif']);
+        $this->penyimpanan->tulis('model-cukuran', $daftar);
+
+        $status = !empty($daftar[$index]['aktif']) ? 'Aktif' : 'Nonaktif';
+
+        return ['galat' => null, 'pesan' => 'Model "' . $daftar[$index]['nama'] . '" sekarang ' . $status . '.'];
+    }
+
+    /**
+     * @return array{galat: string|null, pesan: string|null}
+     */
+    public function hapusModel(string $id): array
+    {
+        $daftar = $this->penyimpanan->baca('model-cukuran');
+        $index  = $this->indexBerdasarkanId($daftar, $id);
+
+        if ($index === null) {
+            return ['galat' => 'Model cukuran tidak ditemukan.', 'pesan' => null];
+        }
+
+        $nama = (string) ($daftar[$index]['nama'] ?? $id);
+
+        foreach ($this->penyimpanan->baca('pemesanan') as $booking) {
+            if ((string) ($booking['modelId'] ?? '') === (string) $id) {
+                return [
+                    'galat' => 'Model "' . $nama . '" sudah pernah dipakai pada booking sehingga tidak dapat dihapus permanen. Gunakan tombol Nonaktifkan agar riwayat booking tetap aman.',
+                    'pesan' => null,
+                ];
+            }
+        }
+
+        array_splice($daftar, $index, 1);
+        $daftar = $this->rapikanUrutanModel($daftar);
+        $this->penyimpanan->tulis('model-cukuran', $daftar);
+
+        return ['galat' => null, 'pesan' => 'Model "' . $nama . '" berhasil dihapus.'];
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private function rapikanUrutanModel(array $daftar, ?string $prioritasId = null): array
+    {
+        usort($daftar, static function (array $a, array $b) use ($prioritasId): int {
+            $cmp = (int) ($a['urutan'] ?? 999) <=> (int) ($b['urutan'] ?? 999);
+            if ($cmp !== 0) {
+                return $cmp;
+            }
+            if ($prioritasId !== null) {
+                if ((string) ($a['id'] ?? '') === $prioritasId) {
+                    return -1;
+                }
+                if ((string) ($b['id'] ?? '') === $prioritasId) {
+                    return 1;
+                }
+            }
+
+            return strcmp((string) ($a['id'] ?? ''), (string) ($b['id'] ?? ''));
+        });
+
+        foreach ($daftar as $i => $item) {
+            $daftar[$i]['urutan'] = $i + 1;
+        }
+
+        return array_values($daftar);
     }
 
     private function indexBerdasarkanId(array $daftar, $id): ?int

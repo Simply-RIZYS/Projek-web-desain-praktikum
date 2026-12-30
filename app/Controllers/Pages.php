@@ -2,9 +2,6 @@
 
 namespace App\Controllers;
 
-/**
- * Halaman publik yang bisa diakses tanpa login.
- */
 class Pages extends BaseController
 {
     public function home(): string
@@ -14,6 +11,7 @@ class Pages extends BaseController
             'pencukur' => $this->store->baca('pencukur'),
             'layanan'  => $this->store->baca('layanan'),
             'foto'     => $this->store->baca('foto'),
+            'models'   => model_terurut($this->store->baca('model-cukuran'), true),
             'hariIni'  => hari_indo()[(int) date('w')],
         ];
 
@@ -42,12 +40,27 @@ class Pages extends BaseController
 
     public function gallery(): string
     {
+        $models        = model_terurut($this->store->baca('model-cukuran'), true);
+        $kategoriInput = trim((string) ($this->request->getGet('kategori') ?? ''));
+        $modelAwalId   = trim((string) ($this->request->getGet('model') ?? ''));
+        $modelAwal     = $modelAwalId !== '' ? cari_model($models, $modelAwalId) : null;
+
+        $kategoriAktif = 'Laki-laki';
+        if (in_array($kategoriInput, ['Laki-laki', 'Perempuan'], true)) {
+            $kategoriAktif = $kategoriInput;
+        } elseif ($modelAwal !== null && in_array($modelAwal['kategori'] ?? '', ['Laki-laki', 'Perempuan'], true)) {
+            $kategoriAktif = (string) $modelAwal['kategori'];
+        }
+
         $data = [
-            'halaman' => 'gallery',
-            'foto'    => $this->store->baca('foto'),
+            'halaman'       => 'gallery',
+            'foto'          => $this->store->baca('foto'),
+            'models'        => $models,
+            'kategoriAktif' => $kategoriAktif,
+            'modelAwalId'   => $modelAwal !== null ? (string) $modelAwal['id'] : '',
         ];
 
-        return $this->tampilkan('gallery', $data, 'Gallery — ALS Brother');
+        return $this->tampilkan('gallery', $data, 'Gallery Model Cukuran — ALS Brother');
     }
 
     public function schedule(): string

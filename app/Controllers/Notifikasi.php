@@ -4,9 +4,6 @@ namespace App\Controllers;
 
 use App\Libraries\PengelolaanNotifikasi;
 
-/**
- * Halaman notifikasi untuk pengguna yang sedang login.
- */
 class Notifikasi extends BaseController
 {
     public function index()

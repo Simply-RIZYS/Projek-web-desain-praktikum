@@ -4,12 +4,6 @@ namespace App\Controllers;
 
 use App\Libraries\PengelolaanAdmin;
 
-/**
- * Pengelolaan katalog layanan dan data pencukur oleh pemilik (admin).
- *
- * Controller ini hanya mengatur alur: cek akses, panggil service,
- * lalu tampilkan form atau redirect. Aturan bisnis ada di PengelolaanAdmin.
- */
 class Admin extends BaseController
 {
     public function layananForm($id = null)
@@ -38,7 +32,7 @@ class Admin extends BaseController
     {
         $redirect = $this->perluPeran(['admin']);
         if ($redirect !== null) {
-            return $redirect;
+            return $redirect; 
         }
 
         $hasil = $this->pengelolaan()->simpanLayanan([
@@ -52,7 +46,9 @@ class Admin extends BaseController
         ]);
 
         if ($hasil['galat'] !== null) {
-            return $this->renderLayananForm($hasil['lama'], $hasil['galat']);
+            $this->session->setFlashdata('galat', $hasil['galat']);
+
+            return redirect()->to(site_url('dashboard') . '?tab=layanan');
         }
 
         $this->session->setFlashdata('pesan', $hasil['pesan']);
@@ -118,12 +114,96 @@ class Admin extends BaseController
         ]);
 
         if ($hasil['galat'] !== null) {
-            return $this->renderPencukurForm($hasil['lama'], $hasil['galat']);
+            $this->session->setFlashdata('galat', $hasil['galat']);
+
+            return redirect()->to(site_url('dashboard') . '?tab=pencukur');
         }
 
         $this->session->setFlashdata('pesan', $hasil['pesan']);
 
         return redirect()->to(site_url('dashboard') . '?tab=pencukur');
+    }
+
+    public function modelSimpan()
+    {
+        $redirect = $this->perluPeran(['admin']);
+        if ($redirect !== null) {
+            return $redirect;
+        }
+
+        $hasil = $this->pengelolaan()->simpanModel([
+            'id'             => $this->request->getPost('id'),
+            'nama'           => $this->request->getPost('nama'),
+            'kategori'       => $this->request->getPost('kategori'),
+            'deskripsi'      => $this->request->getPost('deskripsi'),
+            'urutan'         => $this->request->getPost('urutan'),
+            'aktif'          => $this->request->getPost('aktif') !== null,
+            'foto'           => $this->request->getPost('foto'),
+            'fotoUploadData' => $this->request->getPost('foto_upload_data'),
+        ]);
+
+        if ($hasil['galat'] !== null) {
+            $this->session->setFlashdata('galat', $hasil['galat']);
+        } else {
+            $this->session->setFlashdata('pesan', $hasil['pesan']);
+        }
+
+        return redirect()->to(site_url('dashboard') . '?tab=gallery');
+    }
+
+    public function modelHapus($id)
+    {
+        $redirect = $this->perluPeran(['admin']);
+        if ($redirect !== null) {
+            return $redirect;
+        }
+
+        $hasil = $this->pengelolaan()->hapusModel((string) $id);
+
+        if ($hasil['galat'] !== null) {
+            $this->session->setFlashdata('galat', $hasil['galat']);
+        } else {
+            $this->session->setFlashdata('pesan', $hasil['pesan']);
+        }
+
+        return redirect()->to(site_url('dashboard') . '?tab=gallery');
+    }
+
+    public function modelAktif($id)
+    {
+        $redirect = $this->perluPeran(['admin']);
+        if ($redirect !== null) {
+            return $redirect;
+        }
+
+        $hasil = $this->pengelolaan()->toggleAktifModel((string) $id);
+
+        if ($hasil['galat'] !== null) {
+            $this->session->setFlashdata('galat', $hasil['galat']);
+        } else {
+            $this->session->setFlashdata('pesan', $hasil['pesan']);
+        }
+
+        return redirect()->to(site_url('dashboard') . '?tab=gallery');
+    }
+
+    public function modelUrutan($id)
+    {
+        $redirect = $this->perluPeran(['admin']);
+        if ($redirect !== null) {
+            return $redirect;
+        }
+
+        $arah  = trim((string) $this->request->getPost('arah'));
+        $hasil = $this->pengelolaan()->ubahUrutanModel((string) $id, $arah === 'naik' ? 'naik' : 'turun');
+
+        if ($hasil['galat'] !== null) {
+            $this->session->setFlashdata('galat', $hasil['galat']);
+        } else {
+            $this->session->setFlashdata('pesan', $hasil['pesan']);
+        }
+
+        return redirect()->to(site_url('dashboard') . '?tab=gallery');
     }
 
     public function pencukurHapus($id)

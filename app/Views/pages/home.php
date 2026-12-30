@@ -2,7 +2,9 @@
 /** @var list<array<string, mixed>> $pencukur */
 /** @var list<array<string, mixed>> $layanan */
 /** @var list<string> $foto */
+/** @var list<array<string, mixed>> $models */
 /** @var string $hariIni */
+$models = $models ?? [];
 ?>
 <section class="page" id="page-home">
   <div class="hero">
@@ -65,10 +67,22 @@
       <h2>Hasil Cukur</h2>
       <a class="btn ghost sm" href="<?= site_url('gallery') ?>">Lihat semua →</a>
     </div>
-    <div class="photo-grid" id="homeGallery">
-      <?php foreach (array_slice($foto, 0, 4) as $berkas) : ?>
-        <?= kartu_foto($berkas) ?>
-      <?php endforeach; ?>
+    <div class="photo-grid home-model-grid" id="homeGallery">
+      <?php if ($models !== []) : ?>
+        <?php foreach (array_slice($models, 0, 4) as $m) : ?>
+          <a class="photo-card home-model-card" href="<?= site_url('gallery') . '?model=' . rawurlencode((string) $m['id']) ?>">
+            <img src="<?= esc(resolve_foto_url((string) ($m['foto'] ?? '')), 'attr') ?>" alt="<?= esc((string) ($m['nama'] ?? 'Hasil cukur ALS Brother')) ?>" loading="lazy">
+            <span class="home-model-caption">
+              <small><?= esc((string) ($m['kategori'] ?? '')) ?></small>
+              <b><?= esc((string) ($m['nama'] ?? '')) ?></b>
+            </span>
+          </a>
+        <?php endforeach; ?>
+      <?php else : ?>
+        <?php foreach (array_slice($foto, 0, 4) as $berkas) : ?>
+          <?= kartu_foto($berkas) ?>
+        <?php endforeach; ?>
+      <?php endif; ?>
     </div>
 
     <div class="section-head">

@@ -2,15 +2,8 @@
 
 namespace App\Libraries;
 
-/**
- * Aturan bisnis untuk tanggal, slot waktu, dan pilihan layanan booking.
- *
- * Class ini tidak menyentuh session atau redirect. Tugasnya hanya
- * memvalidasi dan menghitung, sehingga mudah diuji dan dijelaskan.
- */
 class AturanBooking
 {
-    /** Status yang masih mengunci slot. */
     private const STATUS_AKTIF = ['Diterima', 'Hadir', 'Sedang Dilayani'];
 
     public function tanggalValid(string $tanggal): bool
@@ -91,6 +84,10 @@ class AturanBooking
             return 'Pilih minimal satu layanan.';
         }
 
+        if (count($ids) !== count(array_unique($ids))) {
+            return 'Layanan yang sama tidak boleh dipilih lebih dari sekali.';
+        }
+
         if (count($ids) > 3) {
             return 'Maksimal 3 layanan dalam satu booking.';
         }
@@ -121,7 +118,7 @@ class AturanBooking
                 $adaCukurPerawat = true;
             }
 
-            if (in_array((string) $item['id'], ['L04', 'L10', 'L11'], true)) {
+            if (($item['category'] ?? '') === 'Warna & Styling Rambut') {
                 $warna[] = $item;
             }
         }
@@ -135,11 +132,11 @@ class AturanBooking
         }
 
         if (count($warna) > 1) {
-            return 'Hanya satu layanan pewarnaan: Basic Color, Highlight, atau Warna Full.';
+            return 'Hanya satu layanan dari kategori Warna & Styling Rambut yang boleh dipilih.';
         }
 
-        if (in_array('L08', $idSet, true) && (in_array('L01', $idSet, true) || in_array('L05', $idSet, true))) {
-            return 'Smoothing sudah termasuk cukur gratis, jadi Cukur Saja dan Perming tidak bisa dipilih.';
+        if (in_array('L01', $idSet, true) && (in_array('L05', $idSet, true) || in_array('L08', $idSet, true))) {
+            return 'Perming atau Smoothing sudah termasuk cukur gratis, jadi Cukur Saja tidak perlu dipilih.';
         }
 
         if (in_array('L14', $idSet, true) && in_array('L13', $idSet, true)) {

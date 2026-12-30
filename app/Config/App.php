@@ -204,7 +204,6 @@ class App extends BaseConfig
     {
         parent::__construct();
 
-        // Samakan baseURL dengan host/port aktif saat dijalankan lewat php spark serve.
         if (PHP_SAPI === 'cli-server' && isset($_SERVER['HTTP_HOST']) && preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/', $_SERVER['HTTP_HOST'])) {
             $this->baseURL = 'http://' . $_SERVER['HTTP_HOST'] . '/';
         }
